@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gallery | My MultiStomp</title>
+    <meta name="description" content="My MultiStomp の3Dビューと、写真・設計資料の公開状況。" />
+    <meta name="theme-color" content="#0b0d10" />
+    <meta property="og:title" content="Gallery | My MultiStomp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:description" content="My MultiStomp の3Dビューと、写真・設計資料の公開状況。" />
+    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/assets/og.jpg" />
+    <meta property="og:url" content="https://akaisotaro.github.io/my-multistomp/gallery.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./assets/stomp.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="./fonts/inter-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./js/site.js"></script>
+  </head>
+  <body class="article gallery">
+    <a class="skip" href="#main">本文へ</a>
+    <header>
+      <a class="brand" href="./index.html">
+        <img src="./assets/stomp.svg" width="35" height="31" alt="" />
+        My MultiStomp
+      </a>
+      <nav id="menu" aria-label="メイン">
+        <a href="./electronics.html">
+          <span>01</span>
+          Electronics
+        </a>
+        <a href="./enclosure.html">
+          <span>02</span>
+          Enclosure
+        </a>
+        <a href="./firmware.html">
+          <span>03</span>
+          Firmware
+        </a>
+        <a href="./gallery.html" aria-current="page">
+          <span>04</span>
+          Gallery
+        </a>
+      </nav>
+      <button class="sound" aria-label="操作音" aria-pressed="false">
+        <span aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        Sound
+        <b>Off</b>
+      </button>
+      <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false">
+        <i></i>
+        <i></i>
+      </button>
+    </header>
+    <main id="main">
+      <div class="chapter">
+        <div class="heading">
+          <span class="number">04</span>
+          <h1>Gallery</h1>
+          <p>My MultiStomp の3Dビューと、写真・設計資料の公開状況。</p>
+        </div>
+        <section class="viewer" aria-label="3Dビューア" data-view="0">
+          <div class="scene">
+            <div
+              class="model"
+              tabindex="0"
+              role="group"
+              aria-label="3Dモデル。ドラッグまたは矢印キーで回転、Homeでリセット"
+            >
+              <img
+                src="./assets/front.webp"
+                fetchpriority="high"
+                alt="半透明のアイスブルーのケース、3つの黒いノブと5つのボタンを備えた本体の設計イメージ"
+                width="1500"
+                height="1500"
+              />
+            </div>
+            <button class="point p0" data-part="0" aria-label="上部の解説" aria-expanded="false">
+              <span></span>
+            </button>
+            <button class="point p1" data-part="1" aria-label="中央の解説" aria-expanded="false">
+              <span></span>
+            </button>
+            <button class="point p2" data-part="2" aria-label="下部の解説" aria-expanded="false">
+              <span></span>
+            </button>
+            <div class="detail" hidden>
+              <button aria-label="閉じる">×</button>
+              <strong></strong>
+              <p></p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="switch">
+              <button class="round prev" aria-label="前の表示">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button class="round next" aria-label="次の表示">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <span class="counter">
+                01
+                <i>/ 03</i>
+              </span>
+              <span class="mode" aria-live="polite">
+                本体
+                <i>・ 設計イメージ</i>
+              </span>
+            </div>
+            <span class="drag">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7C4 8 2 9 2 12c0 3 4 5 10 5s10-2 10-5c0-2-2-4-6-5M9 4 6 7l3 3M12 14l3 3-3 3" />
+              </svg>
+              <span>Drag to rotate</span>
+            </span>
+            <div class="tools">
+              <button class="reset" aria-label="向きをリセット" title="向きをリセット">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" />
+                </svg>
+              </button>
+              <button class="expand" aria-label="拡大表示" title="拡大表示" aria-pressed="false">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="macros" aria-label="写真と設計イメージ">
+        <h2 id="photos">基板と液晶 <small>実物写真</small></h2>
+        <div class="photos">
+          <button data-photo aria-haspopup="dialog">
+            <img loading="lazy" src="./assets/main-front.webp" alt="メイン基板の表面、中央にZFX-IVと上端にUSBとDC端子" />
+            <span>メイン基板の表面</span>
+          </button>
+          <button data-photo aria-haspopup="dialog">
+            <img loading="lazy" src="./assets/main-back.webp" alt="メイン基板の裏面、メモリICと接続端子のはんだ面" />
+            <span>メイン基板の裏面</span>
+          </button>
+          <button data-photo aria-haspopup="dialog">
+            <img loading="lazy" src="./assets/display-front.webp" alt="液晶の表面とフレキケーブル" />
+            <span>液晶の表面</span>
+          </button>
+          <button data-photo aria-haspopup="dialog">
+            <img loading="lazy" src="./assets/display-back.webp" alt="液晶の裏面とフレキケーブル" />
+            <span>液晶の裏面</span>
+          </button>
+        </div>
+        <h2>
+          細部を見る
+          <small>説明用CG</small>
+        </h2>
+        <div>
+          <button aria-haspopup="dialog">
+            <img
+              loading="lazy"
+              width="1000"
+              height="760"
+              src="./assets/lcd.webp"
+              alt="ディレイの表示例と赤いLED"
+            />
+            <span>モノクロ液晶</span>
+          </button>
+          <button aria-haspopup="dialog">
+            <img
+              loading="lazy"
+              width="1000"
+              height="760"
+              src="./assets/knobs.webp"
+              alt="ノブの溝と独立した方向ボタン"
+            />
+            <span>ノブとボタン</span>
+          </button>
+          <button aria-haspopup="dialog">
+            <img
+              loading="lazy"
+              width="1000"
+              height="760"
+              src="./assets/chips.webp"
+              alt="基板の部品配置のイメージ"
+            />
+            <span>メイン基板</span>
+          </button>
+        </div>
+        <dialog aria-label="写真とCGの拡大表示">
+          <button aria-label="閉じる" autofocus>×</button>
+          <img src="./assets/lcd.webp" alt="ディレイの表示例と赤いLED" />
+          <p></p>
+        </dialog>
+      </section>
+      <section class="story">
+        <h2>
+          <span>01</span>
+          完成品の写真
+        </h2>
+        <div>
+          <p>
+            完成品の写真（PNG）は準備中です。上の3Dビューでは、矢印で本体・分解・基板の設計イメージを切り替えられます。
+          </p>
+        </div>
+      </section>
+      <section class="story" id="files">
+        <h2>
+          <span>02</span>
+          設計データ
+        </h2>
+        <div>
+          <p>Ice10は試作版です。印刷前にノズル径、配置、サポートを確認してください。基板のGLBは観察用で、穴位置や部品寸法の設計には使えません。</p>
+          <dl>
+            <div>
+              <dt>メイン基板の3Dモデル</dt>
+              <dd><a download="D237_Main.glb" href="./assets/main-board.glb">D237_Main.glb</a></dd>
+            </div>
+            <div>
+              <dt>ケース設計・FreeCAD</dt>
+              <dd><a download href="./files/Ice10.FCStd">Ice10.FCStd</a></dd>
+            </div>
+            <div>
+              <dt>A1 mini・造形用</dt>
+              <dd><a download href="./files/Ice10.3mf">Ice10.3mf</a></dd>
+            </div>
+            <div>
+              <dt>基板製造データ</dt>
+              <dd>準備中</dd>
+            </div>
+            <div>
+              <dt>回路図・PCB図（PNG）</dt>
+              <dd>準備中</dd>
+            </div>
+            <div>
+              <dt>基板設計データ・部品表</dt>
+              <dd>準備中</dd>
+            </div>
+            <div>
+              <dt>エフェクト設定（ZEM）</dt>
+              <dd>準備中</dd>
+            </div>
+          </dl>
+          <p class="note">ファームウェア本体は配布対象外です。</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="pager">
+        <a href="./firmware.html">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+          03 Firmware
+        </a>
+        <a href="./electronics.html">
+          01 Electronics
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+      <div class="credits">
+        <a href="./index.html">My MultiStomp</a>
+        <small>個人の非公式プロジェクトです。株式会社ズームとは関係ありません。</small>
+      </div>
+    </footer>
+  </body>
+</html>
