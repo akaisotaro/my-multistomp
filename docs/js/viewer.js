@@ -20,22 +20,28 @@ export async function mount(host, initial, onMove) {
   studio(scene, software);
   const model = instrument();
   scene.add(model.root);
-  if (mainBoardGLB) {
+  // The photographed board has taller components than the schematic stack.
+  // Keep it in its own view, and load it only on the first visible board frame.
+  let boardRequest, detailed;
+  async function loadBoard() {
+    host.dataset.source = 'loading';
     try {
       const { GLTFLoader } = await import('../vendor/GLTFLoader.js');
-      const { scene: object } = await new GLTFLoader().loadAsync(mainBoardGLB);
-      const bounds = new T.Box3().setFromObject(object);
-      object.position.sub(bounds.getCenter(new T.Vector3()));
-      const wrapper = new T.Group();
-      wrapper.add(object);
-      wrapper.scale.setScalar(75 / bounds.getSize(new T.Vector3()).y);
-      model.board.clear().add(wrapper);
+      const { scene: board } = await new GLTFLoader().loadAsync(mainBoardGLB);
+      // D237 uses metres and +Y as its face normal. Keep the 60 × 75 mm
+      // substrate to scale, excluding overhanging USB and power connectors.
+      board.rotation.x = Math.PI / 2;
+      board.scale.setScalar(1000);
+      board.visible = false;
+      model.root.add(board);
+      detailed = board;
       host.dataset.source = 'glb';
     } catch {
       host.dataset.source = 'illustration';
     }
+    request();
   }
-  let interactive = !software || !!mainBoardGLB;
+  let interactive = !software || initial === 2;
   let current = initial,
     visible = false,
     frame = 0,
@@ -67,6 +73,10 @@ export async function mount(host, initial, onMove) {
       }
     }
     model.arrange(state.t, current === 2);
+    if (current === 2 && mainBoardGLB) boardRequest ??= loadBoard();
+    const useDetail = current === 2 && !!detailed;
+    model.board.visible = !useDetail;
+    if (detailed) detailed.visible = useDetail;
     model.root.rotation.set(state.x, state.y, state.z, 'ZXY');
     camera.position.z = state.d;
     renderer.render(scene, camera);
@@ -150,8 +160,8 @@ export async function mount(host, initial, onMove) {
   return {
     rotate,
     view(i, t) {
-      interactive = !software || t !== undefined || !!mainBoardGLB;
       current = i;
+      interactive = !software || t !== undefined || current === 2;
       [rx, ry, rz, dist] = views[i];
       tiltX = tiltY = 0;
       amount = t ?? (i === 1 ? 0.87 : 0);

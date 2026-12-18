@@ -33,10 +33,10 @@ python3 -m http.server 3000 --directory docs
 
 ## 素材を更新する
 
-現在の3Dと静止画は仕様から作成した説明用CGです。写真や製造用データとして扱わないでください。確認状況は [PROJECT.md](PROJECT.md)、追加予定は [CONTENT_TODO.md](CONTENT_TODO.md) を参照してください。
+本体と分解図は仕様から作成した説明用CGです。写真や製造用データとして扱わないでください。確認状況は [PROJECT.md](PROJECT.md)、追加予定は [CONTENT_TODO.md](CONTENT_TODO.md) を参照してください。
 
 - 文面は各 HTML に直接記載しています。共通ヘッダーは全5ファイルにあります。
-- 基板GLBを使う場合は `docs/assets/main-board.glb` に置き、`docs/js/assets.js` の `mainBoardGLB` を `'./assets/main-board.glb'` にします。外部参照を含まない未圧縮 GLB を推奨します。正面を +Z、長辺を Y にそろえてください。ビューアは長辺を75に合わせます。端子の位置、重なり、解説点、静止画、本文の表記も見直してください。
+- 基板単体は `docs/assets/main-board.glb`（D237、メートル単位、表が+Y、端子が−Z）を表示時に読み込みます。組立・分解用の説明図とは独立しています。ギャラリーに実物写真と `docs/files/` のIce10試作データを掲載しています。
 - 組み立てと照明は `docs/js/model.js`、描画と入力処理は `docs/js/viewer.js`、共通のUIは `docs/js/site.js`、スタイルは `docs/style.css` にあります。
 
 ## 同梱ライブラリ

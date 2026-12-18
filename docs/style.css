@@ -1434,3 +1434,21 @@ dd {
     animation: none;
   }
 }
+
+#photos, #files { scroll-margin-top: 6rem; }
+.macros > .photos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 4rem;
+}
+.photos img { aspect-ratio: 1; object-fit: contain; background: var(--bg); }
+.photos button:nth-child(-n+2) img { aspect-ratio: 3 / 4; object-fit: cover; }
+[data-view='2'] .p1:after { width: calc(var(--stage) * .26); }
+[data-view='2'] .p2:after { width: calc(var(--stage) * .16); }
+.macros dialog img { max-height: 74svh; object-fit: contain; }
+.story a { color: var(--blue); text-decoration: underline; text-underline-offset: .23em; }
+#files dd { overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  .macros > .photos { gap: 10px; }
+  .photos span { padding: 12px 8px; font-size: 12px; }
+  #files dl div { flex-wrap: wrap; gap: 6px; }
+}

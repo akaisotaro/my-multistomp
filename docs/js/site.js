@@ -84,7 +84,7 @@ if (viewer) {
     ],
     [
       ['メイン基板', 'ベース機種は ZOOM MS-60B。基板の外形は 60 × 75 mm です。'],
-      ['信号処理', '音にエフェクトをかける処理を担います。部品配置は説明用です。'],
+      ['信号処理', '中央の大きなチップがZFX-IVです。楽器の音にエフェクトをかける処理を担います。'],
       ['操作基板との接続', '入出力と手元の操作は、別の自作基板にまとめています。配線図は準備中です。'],
     ],
   ];
@@ -134,6 +134,8 @@ if (viewer) {
         '上蓋、操作部、メイン基板、底面の分解図',
         'MS-60B メイン基板',
       ][i] + '（設計イメージ）';
+    const label = $('.mode i');
+    if (label) label.textContent = i === 2 ? '・ 参考モデル' : '・ 設計イメージ';
     $('.counter').firstChild.nodeValue = '0' + (i + 1) + ' ';
     $('.mode').firstChild.nodeValue = modes[i] + ' ';
     points.forEach((el, j) => el.setAttribute('aria-label', parts[i][j][0] + 'の解説'));
@@ -277,7 +279,7 @@ if (dialog) {
         const image = $('img', el);
         $('img', dialog).src = image.src;
         $('img', dialog).alt = image.alt;
-        $('p', dialog).textContent = el.textContent + '　/　説明用CG';
+        $('p', dialog).textContent = el.textContent.trim() + (el.hasAttribute('data-photo') ? '　/　実物写真' : '　/　説明用CG');
         dialog.showModal();
       }),
   );

@@ -185,7 +185,26 @@
           </div>
         </section>
       </div>
-      <section class="macros" aria-label="設計イメージの拡大図">
+      <section class="macros" aria-label="写真と設計イメージ">
+        <h2 id="photos">基板と液晶 <small>実物写真</small></h2>
+        <div class="photos">
+          <button data-photo aria-haspopup="dialog">
+            <img loading="lazy" src="./assets/main-front.webp" alt="メイン基板の表面、中央にZFX-IVと上端にUSBとDC端子" />
+            <span>メイン基板の表面</span>
+          </button>
+          <button data-photo aria-haspopup="dialog">
+            <img loading="lazy" src="./assets/main-back.webp" alt="メイン基板の裏面、メモリICと接続端子のはんだ面" />
+            <span>メイン基板の裏面</span>
+          </button>
+          <button data-photo aria-haspopup="dialog">
+            <img loading="lazy" src="./assets/display-front.webp" alt="液晶の表面とフレキケーブル" />
+            <span>液晶の表面</span>
+          </button>
+          <button data-photo aria-haspopup="dialog">
+            <img loading="lazy" src="./assets/display-back.webp" alt="液晶の裏面とフレキケーブル" />
+            <span>液晶の裏面</span>
+          </button>
+        </div>
         <h2>
           細部を見る
           <small>説明用CG</small>
@@ -222,7 +241,7 @@
             <span>メイン基板</span>
           </button>
         </div>
-        <dialog aria-label="説明用CGの拡大表示">
+        <dialog aria-label="写真とCGの拡大表示">
           <button aria-label="閉じる" autofocus>×</button>
           <img src="./assets/lcd.webp" alt="ディレイの表示例と赤いLED" />
           <p></p>
@@ -239,21 +258,25 @@
           </p>
         </div>
       </section>
-      <section class="story">
+      <section class="story" id="files">
         <h2>
           <span>02</span>
           設計データ
         </h2>
         <div>
-          <p>実機のデータはまだ公開していません。内容と配布条件の確認が済んだファイルから掲載します。</p>
+          <p>Ice10は試作版です。印刷前にノズル径、配置、サポートを確認してください。基板のGLBは観察用で、穴位置や部品寸法の設計には使えません。</p>
           <dl>
             <div>
-              <dt>FreeCAD（FCStd）</dt>
-              <dd>準備中</dd>
+              <dt>メイン基板の3Dモデル</dt>
+              <dd><a download="D237_Main.glb" href="./assets/main-board.glb">D237_Main.glb</a></dd>
             </div>
             <div>
-              <dt>A1 mini（3MF）</dt>
-              <dd>準備中</dd>
+              <dt>ケース設計・FreeCAD</dt>
+              <dd><a download href="./files/Ice10.FCStd">Ice10.FCStd</a></dd>
+            </div>
+            <div>
+              <dt>A1 mini・造形用</dt>
+              <dd><a download href="./files/Ice10.3mf">Ice10.3mf</a></dd>
             </div>
             <div>
               <dt>基板製造データ</dt>

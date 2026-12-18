@@ -1,2 +1,1 @@
-// 実機の基板データを追加する場合は './assets/main-board.glb' に変更。
-export const mainBoardGLB = null;
+export const mainBoardGLB = new URL('../assets/main-board.glb', import.meta.url).href;
