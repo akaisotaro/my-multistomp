@@ -3,9 +3,10 @@ import { studio, instrument } from './model.js';
 import { mainBoardGLB } from './assets.js';
 
 const views = [
-  [-0.38, -0.39, -0.46, 281],
-  [-0.34, -0.94, -0.18, 380],
+  [-0.38, -0.39, -0.46, 259],
+  [-0.35, -0.83, -0.32, 412],
   [-0.45, -0.45, -0.3, 233],
+  [-0.64, -0.38, -0.27, 158],
 ];
 export async function mount(host, initial, onMove) {
   const canvas = document.createElement('canvas');
@@ -18,30 +19,31 @@ export async function mount(host, initial, onMove) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(26, 1, 1, 1000);
   studio(scene, software);
-  const model = instrument();
-  scene.add(model.root);
-  // The photographed board has taller components than the schematic stack.
-  // Keep it in its own view, and load it only on the first visible board frame.
-  let boardRequest, detailed;
-  async function loadBoard() {
-    host.dataset.source = 'loading';
+  const root = new T.Group();
+  scene.add(root);
+  const failed = new Set();
+  let product, board, loadingProduct, loadingBoard;
+  async function load(solo) {
     try {
       const { GLTFLoader } = await import('../vendor/GLTFLoader.js');
-      const { scene: board } = await new GLTFLoader().loadAsync(mainBoardGLB);
-      // D237 uses metres and +Y as its face normal. Keep the 60 × 75 mm
-      // substrate to scale, excluding overhanging USB and power connectors.
-      board.rotation.x = Math.PI / 2;
-      board.scale.setScalar(1000);
-      board.visible = false;
-      model.root.add(board);
-      detailed = board;
-      host.dataset.source = 'glb';
-    } catch {
-      host.dataset.source = 'illustration';
+      const url = solo ? mainBoardGLB : new URL('../assets/ice10.glb', import.meta.url).href;
+      const { scene: mesh } = await new GLTFLoader().loadAsync(url);
+      if (solo) {
+        mesh.rotation.x = Math.PI / 2;
+        mesh.scale.setScalar(1000);
+        board = mesh;
+        root.add(board);
+      } else {
+        product = instrument(mesh);
+        root.add(product.group);
+      }
+      request();
+    } catch (err) {
+      console.warn('3Dデータを読み込めません。静止画で表示します。',err);
+      failed.add(solo);
+      request();
     }
-    request();
   }
-  let interactive = !software || initial === 2;
   let current = initial,
     visible = false,
     frame = 0,
@@ -58,10 +60,20 @@ export async function mount(host, initial, onMove) {
   function draw() {
     frame = 0;
     if (!visible || document.hidden) return;
-    if (!interactive) {
+    const solo = current === 2;
+    if (solo) loadingBoard ??= load(true);
+    else loadingProduct ??= load(false);
+    host.closest('.viewer').classList.toggle('unavailable', failed.has(solo));
+    if (!(solo ? board : product)) {
+      host.dataset.source = failed.has(solo) ? 'poster' : 'loading';
       host.classList.remove('rendered');
       return;
     }
+    host.dataset.source = solo ? 'glb' : current === 3 ? 'control' : 'ice10';
+    if (product) {
+      product.group.visible = !solo;
+    }
+    if (board) board.visible = solo;
     let again = false;
     const goals = { x: rx + tiltX, y: ry + tiltY, z: rz, d: dist, t: amount };
     for (const key in goals) {
@@ -72,12 +84,8 @@ export async function mount(host, initial, onMove) {
         again = true;
       }
     }
-    model.arrange(state.t, current === 2);
-    if (current === 2 && mainBoardGLB) boardRequest ??= loadBoard();
-    const useDetail = current === 2 && !!detailed;
-    model.board.visible = !useDetail;
-    if (detailed) detailed.visible = useDetail;
-    model.root.rotation.set(state.x, state.y, state.z, 'ZXY');
+    if (product && !solo) product.arrange(state.t, current === 3);
+    root.rotation.set(state.x, state.y, state.z, 'ZXY');
     camera.position.z = state.d;
     renderer.render(scene, camera);
     host.classList.add('rendered');
@@ -105,8 +113,8 @@ export async function mount(host, initial, onMove) {
   host.append(canvas);
   resize();
   function rotate(dx, dy) {
-    interactive = true;
     ry += dx;
+    host.dispatchEvent(new CustomEvent("turn", {detail: ry - views[current][1]}));
     rx += dy;
     tiltX = tiltY = 0;
     onMove();
@@ -135,7 +143,7 @@ export async function mount(host, initial, onMove) {
       reduced.matches ||
       e.pointerType !== 'mouse' ||
       !visible ||
-      host.closest('.moved')
+      host.closest('.moved, .show-photo')
     )
       return;
     tiltX = (e.clientY / innerHeight - 0.5) * 0.085;
@@ -159,18 +167,27 @@ export async function mount(host, initial, onMove) {
   );
   return {
     rotate,
+    angle(radians) {
+      ry = views[current][1] + radians;
+      tiltX = tiltY = 0;
+      onMove();
+      request();
+    },
     view(i, t) {
+      const changed = current !== i && (i > 1 || current > 1);
+      if (changed) host.classList.remove('rendered');
       current = i;
-      interactive = !software || t !== undefined || current === 2;
+
       [rx, ry, rz, dist] = views[i];
       tiltX = tiltY = 0;
       amount = t ?? (i === 1 ? 0.87 : 0);
       if (t !== undefined) {
-        rx = -0.38 + t * 0.04;
-        ry = -0.39 - t * 0.63;
-        rz = -0.46 + t * 0.32;
-        dist = 281 + t * 114;
+        rx = -0.38 + t * 0.035;
+        ry = -0.39 - t * 0.506;
+        rz = -0.46 + t * 0.161;
+        dist = 259 + t * 176;
       }
+      if (changed) Object.assign(state, { x: rx, y: ry, z: rz, d: dist, t: amount });
       request();
     },
   };

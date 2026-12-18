@@ -6,7 +6,7 @@
     <title>Enclosure | My MultiStomp</title>
     <meta
       name="description"
-      content="段ボールからアイスブルーのケースまで。FreeCAD と3Dプリンターで作る小型筐体。"
+      content="半透明のケースを開いて、液晶と2枚の基板がどう重なるか見てみよう。下のスライダーでIce10を分解できます。"
     />
     <meta name="theme-color" content="#0b0d10" />
     <meta property="og:title" content="Enclosure | My MultiStomp" />
@@ -14,10 +14,10 @@
     <meta property="og:locale" content="ja_JP" />
     <meta
       property="og:description"
-      content="段ボールからアイスブルーのケースまで。FreeCAD と3Dプリンターで作る小型筐体。"
+      content="半透明のケースを開いて、液晶と2枚の基板がどう重なるか見てみよう。下のスライダーでIce10を分解できます。"
     />
-    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/assets/og.jpg" />
-    <meta property="og:url" content="https://akaisotaro.github.io/my-multistomp/enclosure.html" />
+    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/docs/assets/og.jpg" />
+    <meta property="og:url" content="https://akaisotaro.github.io/my-multistomp/docs/enclosure.html" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./assets/stomp.svg" />
     <link
@@ -76,7 +76,7 @@
         <div class="heading">
           <span class="number">02</span>
           <h1>Enclosure</h1>
-          <p>段ボールからアイスブルーのケースまで。FreeCAD と3Dプリンターで作る小型筐体。</p>
+          <p>半透明のケースを開いて、液晶と2枚の基板がどう重なるか見てみよう。下のスライダーでIce10を分解できます。</p>
         </div>
         <section class="viewer" aria-label="3Dビューア" data-view="1">
           <div class="scene">
@@ -139,11 +139,11 @@
               </button>
               <span class="counter">
                 02
-                <i>/ 03</i>
+                <i>/ 04</i>
               </span>
               <span class="mode" aria-live="polite">
                 分解
-                <i>・ 設計イメージ</i>
+                <i>・ Ice10</i>
               </span>
             </div>
             <span class="drag">
@@ -224,6 +224,8 @@
             </svg>
             <figcaption>ケースの中に収める2枚の基板。単位は mm。</figcaption>
           </figure>
+          <h3>ノブを含めて高さ約40 mm</h3>
+          <p>Ice10の設計データ上で、上下のケースを合わせた外寸は約65.2 × 83.8 × 31.3 mm。ノブと端子を含めると、幅約65.2 mm、奥行き約84.1 mm、高さ約40.4 mmです。造形後の実測値はこれから確認します。</p>
           <h3>純正ケースとの体積比較</h3>
           <p>
             外寸から、おおよその体積を「幅 × 奥行き ×
@@ -276,9 +278,12 @@
               <dd>ネジを使わない設計</dd>
             </div>
           </dl>
-          <h3>組み立てと失敗の記録</h3>
+          <h3>7つのパーツをプリントする</h3>
           <p>
-            <a href="./gallery.html#files">Ice10の設計・造形データ</a>を掲載しました。上のスライダーを「組み立て」側に動かすと、各層がケース内に収まる様子を見られます。図は構成のイメージです。実際の固定方法、組み立て手順、造形時の失敗と対策は準備中です。
+            印刷するのは上ケース、裏ブタ、独立ボタン5個。黒いつまみは純正のものを使います。<a href="./gallery.html#files">Ice10の3MF</a>をBambu Studioで開き、ツメとジャック穴の内側にサポートが残らないか、スライス後のプレビューで確かめます。
+          </p>
+          <h3>液晶の下に2 mm、基板の間に4 mm</h3>
+          <p>メイン基板の上で、液晶は奥に、操作基板は手前に並びます。設計ではメイン基板から液晶まで2 mm、操作基板まで4 mmのすき間をとっています。分解ビューでは重なりが分かるように各部を離しています。ケーブルの引き回しや実際に組む順番は示していません。
           </p>
         </div>
       </section>
