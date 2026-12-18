@@ -6,7 +6,7 @@
     <title>Electronics | My MultiStomp</title>
     <meta
       name="description"
-      content="4枚の基板を1枚に。MS-60B のメイン基板と、自作の操作基板を見てみよう。"
+      content="音を作る基板はそのままに。入出力と操作を担う4枚の基板を、手のひらに収まる1枚にまとめました。"
     />
     <meta name="theme-color" content="#0b0d10" />
     <meta property="og:title" content="Electronics | My MultiStomp" />
@@ -14,10 +14,10 @@
     <meta property="og:locale" content="ja_JP" />
     <meta
       property="og:description"
-      content="4枚の基板を1枚に。MS-60B のメイン基板と、自作の操作基板を見てみよう。"
+      content="音を作る基板はそのままに。入出力と操作を担う4枚の基板を、手のひらに収まる1枚にまとめました。"
     />
-    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/assets/og.jpg" />
-    <meta property="og:url" content="https://akaisotaro.github.io/my-multistomp/electronics.html" />
+    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/docs/assets/og.jpg" />
+    <meta property="og:url" content="https://akaisotaro.github.io/my-multistomp/docs/electronics.html" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./assets/stomp.svg" />
     <link
@@ -76,7 +76,14 @@
         <div class="heading">
           <span class="number">01</span>
           <h1>Electronics</h1>
-          <p>4枚の基板を1枚に。MS-60B のメイン基板と、自作の操作基板を見てみよう。</p>
+          <p>音を作る基板はそのままに。入出力と操作を担う4枚の基板を、手のひらに収まる1枚にまとめました。</p>
+          <div class="inspect" role="group" aria-label="基板を見比べる">
+            <button data-inspect="2" aria-pressed="true">メイン基板</button>
+            <button data-inspect="3" aria-pressed="false">操作基板</button>
+            <button data-inspect="front" aria-pressed="false">表の写真</button>
+            <button data-inspect="back" aria-pressed="false">裏の写真</button>
+          </div>
+          <p class="legend" aria-live="polite">D237　60 × 75 mm　写真から作成した3Dモデル</p>
         </div>
         <section class="viewer" aria-label="3Dビューア" data-view="2">
           <div class="scene">
@@ -94,6 +101,7 @@
                 height="1500"
               />
             </div>
+            <img class="board-photo" hidden alt="" />
             <button class="point p0" data-part="0" aria-label="上部の解説" aria-expanded="false">
               <span></span>
             </button>
@@ -139,11 +147,11 @@
               </button>
               <span class="counter">
                 03
-                <i>/ 03</i>
+                <i>/ 04</i>
               </span>
               <span class="mode" aria-live="polite">
                 基板
-                <i>・ 設計イメージ</i>
+                <i>・ D237</i>
               </span>
             </div>
             <span class="drag">
@@ -189,6 +197,11 @@
               </button>
             </div>
           </div>
+          <div class="rotation">
+            <label for="turn">左右に回す</label>
+            <input type="range" id="turn" min="-180" max="180" value="0" />
+            <output for="turn">0°</output>
+          </div>
         </section>
       </div>
       <section class="story">
@@ -200,6 +213,13 @@
           <p>
             純正の中身を見てみると、音を処理するメイン基板のほかに、入力、出力、ボタン、エンコーダ用の基板がそれぞれあります。小さなケースに収めるために、この4つの役割を1枚の操作基板に集めました。
           </p>
+          <figure class="board-pair">
+            <div>
+              <a href="./gallery.html#photos"><img loading="lazy" src="./assets/main-front.webp" alt="メイン基板の表。中央にZFX-IV、下端に白いコネクタ" /></a>
+              <img loading="lazy" width="1500" height="1500" src="./assets/control.webp" alt="操作基板の設計モデル。左に5個のスイッチ、右に3つの回転軸" />
+            </div>
+            <figcaption>左はMS-60Bのメイン基板。中央にある黒い正方形が、音を処理するZFX-IVです。右は自作の操作基板の設計モデルです。</figcaption>
+          </figure>
           <figure class="diagram">
             <div>
               <span>入力</span>
@@ -259,6 +279,9 @@
             操作基板の設計には EasyEDA Pro
             を使いました。回路図は「どことどこをつなぐか」、PCB図は「どこに部品を置き、どこに配線を通すか」を表します。
           </p>
+          <h3>まず、指とプラグの位置を決める</h3>
+          <p>操作基板の幅は56 mm。左右にジャックを置き、5つのスイッチを左に寄せました。残った場所に3つの軸を斜めに並べると、基板の手前に配線をつなぐ場所ができます。</p>
+          <p>同じように作るなら、部品を発注する前にPCB図を原寸で印刷して、手元のノブを置いてみてください。隣のノブに指が当たらないか、ジャックの先にプラグが入るかを確かめられます。</p>
           <h3>JLCPCB への発注</h3>
           <p>発注時に使う製造データ、基板の仕様、注文画面の記録は準備中です。</p>
         </div>
@@ -269,6 +292,13 @@
           主要部品と費用
         </h2>
         <div>
+          <figure class="display-pair">
+            <div>
+              <img loading="lazy" width="1519" height="2048" src="./assets/display-front.webp" alt="元の液晶と、下端から伸びるフレキケーブル" />
+              <img loading="lazy" width="1519" height="2048" src="./assets/display-back.webp" alt="白い裏面と、四隅の突起" />
+            </div>
+            <figcaption>液晶の表と裏。ケーブルを除く厚さは4 mm、四隅は4.2 mm。ケースの窓を決めるときは、表示領域と外形を分けて測ります。</figcaption>
+          </figure>
           <dl>
             <div>
               <dt>メイン基板</dt>

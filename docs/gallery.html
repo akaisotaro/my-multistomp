@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Gallery | My MultiStomp</title>
-    <meta name="description" content="My MultiStomp の3Dビューと、写真・設計資料の公開状況。" />
+    <meta name="description" content="Ice10を回して、基板や液晶を写真で観察。3Dモデルと、ケースを作るためのデータをダウンロードできます。" />
     <meta name="theme-color" content="#0b0d10" />
     <meta property="og:title" content="Gallery | My MultiStomp" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
-    <meta property="og:description" content="My MultiStomp の3Dビューと、写真・設計資料の公開状況。" />
-    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/assets/og.jpg" />
-    <meta property="og:url" content="https://akaisotaro.github.io/my-multistomp/gallery.html" />
+    <meta property="og:description" content="Ice10を回して、基板や液晶を写真で観察。3Dモデルと、ケースを作るためのデータをダウンロードできます。" />
+    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/docs/assets/og.jpg" />
+    <meta property="og:url" content="https://akaisotaro.github.io/my-multistomp/docs/gallery.html" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./assets/stomp.svg" />
     <link
@@ -70,7 +70,8 @@
         <div class="heading">
           <span class="number">04</span>
           <h1>Gallery</h1>
-          <p>My MultiStomp の3Dビューと、写真・設計資料の公開状況。</p>
+          <p>Ice10を回して、基板や液晶を写真で観察。3Dモデルと、ケースを作るためのデータをダウンロードできます。</p>
+          <div class="inspect shortcuts"><a href="#photos">実物写真 ↓</a><a href="#files">設計データ ↓</a></div>
         </div>
         <section class="viewer" aria-label="3Dビューア" data-view="0">
           <div class="scene">
@@ -133,11 +134,11 @@
               </button>
               <span class="counter">
                 01
-                <i>/ 03</i>
+                <i>/ 04</i>
               </span>
               <span class="mode" aria-live="polite">
                 本体
-                <i>・ 設計イメージ</i>
+                <i>・ Ice10</i>
               </span>
             </div>
             <span class="drag">
@@ -183,6 +184,11 @@
               </button>
             </div>
           </div>
+          <div class="rotation">
+            <label for="turn">左右に回す</label>
+            <input type="range" id="turn" min="-180" max="180" value="0" />
+            <output for="turn">0°</output>
+          </div>
         </section>
       </div>
       <section class="macros" aria-label="写真と設計イメージ">
@@ -206,55 +212,37 @@
           </button>
         </div>
         <h2>
-          細部を見る
-          <small>説明用CG</small>
+          Ice10の設計モデル
+          <small>3Dビューからの書き出し</small>
         </h2>
         <div>
           <button aria-haspopup="dialog">
-            <img
-              loading="lazy"
-              width="1000"
-              height="760"
-              src="./assets/lcd.webp"
-              alt="ディレイの表示例と赤いLED"
-            />
-            <span>モノクロ液晶</span>
+            <img loading="lazy" src="./assets/front.webp" alt="アイスブルーのケースと黒い純正ノブ" />
+            <span>本体</span>
           </button>
           <button aria-haspopup="dialog">
-            <img
-              loading="lazy"
-              width="1000"
-              height="760"
-              src="./assets/knobs.webp"
-              alt="ノブの溝と独立した方向ボタン"
-            />
-            <span>ノブとボタン</span>
+            <img loading="lazy" src="./assets/layers.webp" alt="裏ブタから上ケースまでの重なり" />
+            <span>分解図</span>
           </button>
           <button aria-haspopup="dialog">
-            <img
-              loading="lazy"
-              width="1000"
-              height="760"
-              src="./assets/chips.webp"
-              alt="基板の部品配置のイメージ"
-            />
-            <span>メイン基板</span>
+            <img loading="lazy" src="./assets/control.webp" alt="操作基板と3本の回転軸" />
+            <span>操作基板</span>
           </button>
         </div>
         <dialog aria-label="写真とCGの拡大表示">
           <button aria-label="閉じる" autofocus>×</button>
-          <img src="./assets/lcd.webp" alt="ディレイの表示例と赤いLED" />
+          <img src="./assets/front.webp" alt="Ice10の設計モデル" />
           <p></p>
         </dialog>
       </section>
       <section class="story">
         <h2>
           <span>01</span>
-          完成品の写真
+          どのデータを使う？
         </h2>
         <div>
           <p>
-            完成品の写真（PNG）は準備中です。上の3Dビューでは、矢印で本体・分解・基板の設計イメージを切り替えられます。
+            ブラウザやThree.jsで眺めるならGLB、ケースの形を変更するならFreeCAD用のFCStd、プリントするならBambu Studio用の3MFを選んでください。液晶の表示とノブの溝はサイト上で加えた演出です。
           </p>
         </div>
       </section>
@@ -266,6 +254,10 @@
         <div>
           <p>Ice10は試作版です。印刷前にノズル径、配置、サポートを確認してください。基板のGLBは観察用で、穴位置や部品寸法の設計には使えません。</p>
           <dl>
+            <div>
+              <dt>Ice10の組立モデル</dt>
+              <dd><a download href="./assets/ice10.glb">ice10.glb</a></dd>
+            </div>
             <div>
               <dt>メイン基板の3Dモデル</dt>
               <dd><a download="D237_Main.glb" href="./assets/main-board.glb">D237_Main.glb</a></dd>
