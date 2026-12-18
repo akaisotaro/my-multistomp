@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Enclosure | My MultiStomp</title>
+    <meta
+      name="description"
+      content="段ボールからアイスブルーのケースまで。FreeCAD と3Dプリンターで作る小型筐体。"
+    />
+    <meta name="theme-color" content="#0b0d10" />
+    <meta property="og:title" content="Enclosure | My MultiStomp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta
+      property="og:description"
+      content="段ボールからアイスブルーのケースまで。FreeCAD と3Dプリンターで作る小型筐体。"
+    />
+    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/assets/og.jpg" />
+    <meta property="og:url" content="https://akaisotaro.github.io/my-multistomp/enclosure.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./assets/stomp.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="./fonts/inter-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./js/site.js"></script>
+  </head>
+  <body class="article enclosure">
+    <a class="skip" href="#main">本文へ</a>
+    <header>
+      <a class="brand" href="./index.html">
+        <img src="./assets/stomp.svg" width="35" height="31" alt="" />
+        My MultiStomp
+      </a>
+      <nav id="menu" aria-label="メイン">
+        <a href="./electronics.html">
+          <span>01</span>
+          Electronics
+        </a>
+        <a href="./enclosure.html" aria-current="page">
+          <span>02</span>
+          Enclosure
+        </a>
+        <a href="./firmware.html">
+          <span>03</span>
+          Firmware
+        </a>
+        <a href="./gallery.html">
+          <span>04</span>
+          Gallery
+        </a>
+      </nav>
+      <button class="sound" aria-label="操作音" aria-pressed="false">
+        <span aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        Sound
+        <b>Off</b>
+      </button>
+      <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false">
+        <i></i>
+        <i></i>
+      </button>
+    </header>
+    <main id="main">
+      <div class="chapter">
+        <div class="heading">
+          <span class="number">02</span>
+          <h1>Enclosure</h1>
+          <p>段ボールからアイスブルーのケースまで。FreeCAD と3Dプリンターで作る小型筐体。</p>
+        </div>
+        <section class="viewer" aria-label="3Dビューア" data-view="1">
+          <div class="scene">
+            <div
+              class="model"
+              tabindex="0"
+              role="group"
+              aria-label="3Dモデル。ドラッグまたは矢印キーで回転、Homeでリセット"
+            >
+              <img
+                src="./assets/layers.webp"
+                fetchpriority="high"
+                alt="上蓋、操作部、メイン基板、底面を離して見た構造イメージ"
+                width="1500"
+                height="1500"
+              />
+            </div>
+            <button class="point p0" data-part="0" aria-label="上部の解説" aria-expanded="false">
+              <span></span>
+            </button>
+            <button class="point p1" data-part="1" aria-label="中央の解説" aria-expanded="false">
+              <span></span>
+            </button>
+            <button class="point p2" data-part="2" aria-label="下部の解説" aria-expanded="false">
+              <span></span>
+            </button>
+            <div class="detail" hidden>
+              <button aria-label="閉じる">×</button>
+              <strong></strong>
+              <p></p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="switch">
+              <button class="round prev" aria-label="前の表示">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button class="round next" aria-label="次の表示">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <span class="counter">
+                02
+                <i>/ 03</i>
+              </span>
+              <span class="mode" aria-live="polite">
+                分解
+                <i>・ 設計イメージ</i>
+              </span>
+            </div>
+            <span class="drag">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7C4 8 2 9 2 12c0 3 4 5 10 5s10-2 10-5c0-2-2-4-6-5M9 4 6 7l3 3M12 14l3 3-3 3" />
+              </svg>
+              <span>Drag to rotate</span>
+            </span>
+            <div class="tools">
+              <button class="reset" aria-label="向きをリセット" title="向きをリセット">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" />
+                </svg>
+              </button>
+              <button class="expand" aria-label="拡大表示" title="拡大表示" aria-pressed="false">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="assembly">
+        <label for="amount">組み立て</label>
+        <input type="range" id="amount" min="0" max="100" value="87" aria-label="分解の度合い" />
+        <span>分解</span>
+        <output for="amount">87%</output>
+      </div>
+      <section class="story">
+        <h2>
+          <span>01</span>
+          手元に収まるサイズへ
+        </h2>
+        <div>
+          <p>
+            持ち運びを楽にしたい。エフェクターボードのすき間に収めたい。ミニフォンプラグも使いたい。この3つが、ケースを作り直すきっかけです。
+          </p>
+          <figure class="cad">
+            <svg
+              viewBox="0 0 450 215"
+              role="img"
+              aria-label="メイン基板60×75mm、操作基板56×28mmの同縮尺の外形図"
+            >
+              <path
+                d="M66 40h120v150H66zM258 134h112v56H258zM66 32V15m120 17V15M66 23h39m42 0h39M58 40H30m28 150H30M42 40v54m0 42v54M258 123v-16m112 16v-16M258 115h34m44 0h34M380 134h24m-24 56h24m-11 0v-17m0-22v-17"
+              />
+              <text x="126" y="28">60</text>
+              <text x="42" y="121">75</text>
+              <text x="314" y="120">56</text>
+              <text x="393" y="167">28</text>
+              <text x="126" y="120">MAIN</text>
+              <text x="314" y="167">CONTROL</text>
+            </svg>
+            <figcaption>ケースの中に収める2枚の基板。単位は mm。</figcaption>
+          </figure>
+          <h3>純正ケースとの体積比較</h3>
+          <p>
+            外寸から、おおよその体積を「幅 × 奥行き ×
+            高さ」で比較します。両ケースを同じ条件で測った値がそろうまで、体積と小型化率は未掲載です。
+          </p>
+        </div>
+      </section>
+      <section class="story">
+        <h2>
+          <span>02</span>
+          ケースの変遷
+        </h2>
+        <div>
+          <h3>01　段ボールで試す</h3>
+          <p>最初の試作は段ボール。基板の大きさを立体で考えるところから始まりました。</p>
+          <h3>02　ブラックでライブへ</h3>
+          <p>黒い試作ケースは手作業で設計しました。この試作機で神戸のライブに出演しました。</p>
+          <h3>03　半透明のアイスブルー</h3>
+          <p>
+            次のケースは、ChatGPT
+            を使って設計。基板がうっすら透けて見える素材を選び、ネジを使わずに組める構造を目指しています。
+          </p>
+        </div>
+      </section>
+      <section class="story">
+        <h2>
+          <span>03</span>
+          設計と造形
+        </h2>
+        <div>
+          <dl>
+            <div>
+              <dt>設計</dt>
+              <dd>FreeCAD</dd>
+            </div>
+            <div>
+              <dt>3Dプリンター</dt>
+              <dd>Bambu Lab A1 mini</dd>
+            </div>
+            <div>
+              <dt>ノズル径</dt>
+              <dd>0.4 mm</dd>
+            </div>
+            <div>
+              <dt>素材</dt>
+              <dd>Bambu Lab PLA Translucent Ice Blue 13610</dd>
+            </div>
+            <div>
+              <dt>構造</dt>
+              <dd>ネジを使わない設計</dd>
+            </div>
+          </dl>
+          <h3>組み立てと失敗の記録</h3>
+          <p>
+            上のスライダーを「組み立て」側に動かすと、各層がケース内に収まる様子を見られます。図は構成のイメージです。実際の固定方法、組み立て手順、造形時の失敗と対策は準備中です。
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="pager">
+        <a href="./electronics.html">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+          01 Electronics
+        </a>
+        <a href="./firmware.html">
+          03 Firmware
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+      <div class="credits">
+        <a href="./index.html">My MultiStomp</a>
+        <small>個人の非公式プロジェクトです。株式会社ズームとは関係ありません。</small>
+      </div>
+    </footer>
+  </body>
+</html>
