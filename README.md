@@ -27,9 +27,9 @@ python3 -m http.server 3000 --directory docs
 
 1. この変更を `akaisotaro/my-multistomp` のレビュー用ブランチで確認し、`main` にマージします。ZIP で受け取った場合は展開先の `docs/` とルートの Markdown ファイルをリポジトリ直下に置き、コミットして反映します。
 2. リポジトリの **Settings → Pages → Build and deployment** で **Deploy from a branch** を選択します。
-3. **main** と **/ (root)** を選択して **Save**。Actions の Pages デプロイが完了したら、公開先 `https://akaisotaro.github.io/my-multistomp/docs/` と各記事の直リンクを確認します。
+3. **main** と **/docs** を選択して **Save**。Actions の Pages デプロイが完了したら、公開先 `https://akaisotaro.github.io/my-multistomp/` と各記事の直リンクを確認します。
 
-外部サーバーやデータベースは不要です。サイトのファイルは `docs/` に置きます。ルート配信ではほかのファイルも公開されます。別のURLで公開する際は各 HTML の `og:url`、`og:image` を変更してください。
+外部サーバーやデータベースは不要です。公開対象は `docs/` です。`docs/docs/` には以前のリンクから各記事に移動するためのHTMLだけを置いています。別のURLで公開する際は各 HTML の `og:url`、`og:image` を変更してください。
 
 ## 素材を更新する
 
