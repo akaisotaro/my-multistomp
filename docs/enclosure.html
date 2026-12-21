@@ -29,6 +29,8 @@
     />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./js/site.js"></script>
+    <link rel="stylesheet" href="./compare.css" />
+    <script type="module" src="./js/compare.js"></script>
   </head>
   <body class="article enclosure">
     <a class="skip" href="#main">本文へ</a>
@@ -37,6 +39,10 @@
         <img src="./assets/stomp.svg" width="35" height="31" alt="" />
         My MultiStomp
       </a>
+      <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false" type="button">
+        <i></i>
+        <i></i>
+      </button>
       <nav id="menu" aria-label="メイン">
         <a href="./electronics.html">
           <span>01</span>
@@ -55,114 +61,24 @@
           Gallery
         </a>
       </nav>
-      <button class="sound" aria-label="操作音" aria-pressed="false">
-        <span aria-hidden="true">
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-        </span>
-        Sound
-        <b>Off</b>
-      </button>
-      <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false">
-        <i></i>
-        <i></i>
-      </button>
     </header>
     <main id="main">
-      <div class="chapter">
-        <div class="heading">
-          <span class="number">02</span>
-          <h1>Enclosure</h1>
-          <p>半透明のケースを開いて、液晶と2枚の基板がどう重なるか見てみよう。下のスライダーでIce10を分解できます。</p>
+      <div class="compare-title">
+        <h1><span>02</span> Enclosure</h1>
+        <p>半透明のケースを開いて、回転させて見てみよう。</p>
+      </div>
+      <section class="compare" data-unit="ice" aria-labelledby="ice-title">
+        <div class="unit-name">
+          <small>CUSTOM</small>
+          <h2 id="ice-title">Ice10</h2>
+          <p>半透明のアイスブルーケース。</p>
         </div>
-        <section class="viewer" aria-label="3Dビューア" data-view="1">
-          <div class="scene">
-            <div
-              class="model"
-              tabindex="0"
-              role="group"
-              aria-label="3Dモデル。ドラッグまたは矢印キーで回転、Homeでリセット"
-            >
-              <img
-                src="./assets/layers.webp"
-                fetchpriority="high"
-                alt="上蓋、操作部、メイン基板、底面を離して見た構造イメージ"
-                width="1500"
-                height="1500"
-              />
-            </div>
-            <button class="point p0" data-part="0" aria-label="上部の解説" aria-expanded="false">
-              <span></span>
-            </button>
-            <button class="point p1" data-part="1" aria-label="中央の解説" aria-expanded="false">
-              <span></span>
-            </button>
-            <button class="point p2" data-part="2" aria-label="下部の解説" aria-expanded="false">
-              <span></span>
-            </button>
-            <div class="detail" hidden>
-              <button aria-label="閉じる">×</button>
-              <strong></strong>
-              <p></p>
-            </div>
+        <div class="unit-stage">
+          <div class="unit-view">
+            <img src="./assets/ice-closed.webp" alt="組み立てたIce10のCADモデル" />
           </div>
-          <div class="toolbar">
-            <div class="switch">
-              <button class="round prev" aria-label="前の表示">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M4 12h16m-7-7 7 7-7 7" />
-                </svg>
-              </button>
-              <button class="round next" aria-label="次の表示">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M4 12h16m-7-7 7 7-7 7" />
-                </svg>
-              </button>
-              <span class="counter">
-                02
-                <i>/ 04</i>
-              </span>
-              <span class="mode" aria-live="polite">
-                分解
-                <i>・ Ice10</i>
-              </span>
-            </div>
-            <span class="drag">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M7 7C4 8 2 9 2 12c0 3 4 5 10 5s10-2 10-5c0-2-2-4-6-5M9 4 6 7l3 3M12 14l3 3-3 3" />
-              </svg>
-              <span>Drag to rotate</span>
-            </span>
-            <div class="tools">
-              <button class="reset" aria-label="向きをリセット" title="向きをリセット">
-                <svg
+          <button class="unit-reset" type="button" aria-label="Ice10をリスタート" title="リスタート" disabled>
+            <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -173,38 +89,24 @@
                 >
                   <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" />
                 </svg>
-              </button>
-              <button class="expand" aria-label="拡大表示" title="拡大表示" aria-pressed="false">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </section>
-      </div>
-      <div class="assembly">
-        <label for="amount">組み立て</label>
-        <input type="range" id="amount" min="0" max="100" value="87" aria-label="分解の度合い" />
-        <span>分解</span>
-        <output for="amount">87%</output>
-      </div>
+          </button>
+        </div>
+        <div class="unit-controls">
+          <label for="ice-0">分解<output for="ice-0">0%</output></label>
+          <input id="ice-0" aria-label="Ice10の分解" type="range" min="0" max="100" value="0" autocomplete="off" disabled />
+          <label for="ice-1">回転<output for="ice-1">0°</output></label>
+          <input id="ice-1" aria-label="Ice10の回転" type="range" min="-180" max="180" value="0" autocomplete="off" disabled />
+          <small>設計CADを使用。液晶表示はイメージです。</small>
+        </div>
+      </section>
       <section class="story">
         <h2>
           <span>01</span>
-          手元に収まるサイズへ
+          手に収まるサイズへ
         </h2>
         <div>
           <p>
-            持ち運びを楽にしたい。エフェクターボードのすき間に収めたい。ミニフォンプラグも使いたい。この3つが、ケースを作り直すきっかけです。
+            ケースを小型化することで持ち運びがラクになり、エフェクターボード内の空間も広がります。
           </p>
           <figure class="cad">
             <svg
@@ -222,15 +124,18 @@
               <text x="126" y="120">MAIN</text>
               <text x="314" y="167">CONTROL</text>
             </svg>
-            <figcaption>ケースの中に収める2枚の基板。単位は mm。</figcaption>
+            <figcaption>純正ケースとiceを並べた写真にさしかえ</figcaption>
           </figure>
-          <h3>ノブを含めて高さ約40 mm</h3>
-          <p>Ice10の設計データ上で、上下のケースを合わせた外寸は約65.2 × 83.8 × 31.3 mm。ノブと端子を含めると、幅約65.2 mm、奥行き約84.1 mm、高さ約40.4 mmです。造形後の実測値はこれから確認します。</p>
           <h3>純正ケースとの体積比較</h3>
           <p>
             外寸から、おおよその体積を「幅 × 奥行き ×
             高さ」で比較します。両ケースを同じ条件で測った値がそろうまで、体積と小型化率は未掲載です。
           </p>
+          <h3>ミニフォン端子を使用可能</h3>
+          <p>
+            一般的なシールドケーブルの6.4mmフォンジャックは廃止し、3.5mmミニフォンジャックを採用しました。踏みつけや抜けに注意が必要ですが、運搬がラクになるメリットが上回ります。
+          </p>
+
         </div>
       </section>
       <section class="story">
@@ -240,13 +145,13 @@
         </h2>
         <div>
           <h3>01　段ボールで試す</h3>
-          <p>最初の試作は段ボール。基板の大きさを立体で考えるところから始まりました。</p>
+          <p>最初の試作は段ボール。基板の大きさを立体で考えるところから始まりました。これでヨルシカのスタ練に参加しました。</p>
           <h3>02　ブラックでライブへ</h3>
-          <p>黒い試作ケースは手作業で設計しました。この試作機で神戸のライブに出演しました。</p>
+          <p>PLA マットブラックの試作ケースはFreeCADを使い手作業で設計しました。この試作機で神戸のヨルシカのライブに出演しました。</p>
           <h3>03　半透明のアイスブルー</h3>
           <p>
             次のケースは、ChatGPT
-            を使って設計。基板がうっすら透けて見える素材を選び、ネジを使わずに組める構造を目指しています。
+            を使って設計。曲線的なフォルムを目指しながら体積をぎりぎりまで削ってもらいました。
           </p>
         </div>
       </section>

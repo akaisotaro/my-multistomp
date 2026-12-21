@@ -13,15 +13,14 @@ python3 -m http.server 3000 --directory docs
 | 入口 | 内容 |
 | --- | --- |
 | [HOME](docs/index.html) | 本体、分解、メイン基板、操作基板の4つの視点 |
-| [Electronics](docs/electronics.html) | 基板統合、信号の読み方、失敗例と主要部品 |
+| [Electronics](docs/electronics.html) | 純正の基板構成、自作基板との対応、設計と発注、失敗例 |
 | [Enclosure](docs/enclosure.html) | ケースの変遷、分解スライダー、基板寸法図 |
 | [Firmware](docs/firmware.html) | 注意点、実機確認の範囲、6枠の表示デモ |
 | [Gallery](docs/gallery.html) | CGの拡大表示、実物資料の公開状況 |
 
 - 本体をドラッグ、スワイプ、またはフォーカスして矢印キーで回転。Home キーで初期姿勢に戻ります。回転した後はリセットすると解説の＋が再表示されます。
-- HOME ではモデル上のホイールでも回転します。記事では縦スクロールを優先し、Shift とホイールの併用か拡大時に回転できます。Esc で解説や拡大表示を閉じます。
+- 画面を縦にスクロールして各ページのカードを選べます。Shift とホイールの併用か拡大時にモデルを回転できます。Esc で解説や拡大表示を閉じます。
 - 左右の丸い矢印で表示を切り替えます。WebGL 2 非対応時も静止画で切り替えられます。Electronics と Gallery には左右の回転スライダーがあります。
-- 操作音は初期状態でオフです。オンにして HOME の波形を押すと音程が変わります。実機の音源は使っていません。
 
 ## GitHub Pages への公開
 

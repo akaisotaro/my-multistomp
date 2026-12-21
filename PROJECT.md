@@ -36,3 +36,17 @@ D237の基板単体は表裏の写真と外形寸法を使った観察用モデ�
 ## 公開先
 
 [My MultiStomp](https://akaisotaro.github.io/my-multistomp/) で公開しています。以前のURLに含まれる `/docs/` は各記事への転送で対応します。
+
+## ページの移動
+
+HOME の下部に4つのカードを設置。小さな画面では全ページ共通のハンバーガーメニューからも移動できます。操作音、HOMEの波形と四隅の十字を削除し、3Dの拡大表示は記事ページのみにしました。
+
+- Electronics 冒頭は純正の写真ベースのモデルと Ice10 CAD を縦に比較。分解100%、回転0°から個別に操作。
+
+- Electronics 本文は純正構成、4基板と自作部品の対応表、設計と発注、試作の失敗例の順。発注条件は未掲載。
+
+- Electronics の比較図は D237 と Ice10 の LCD を共用。差し替えは docs/js/comparison-parts.js の sources に指定。GLB は Y 上、上端は −Z、幅はメートル。画面付きの場合は overlay を false にする。静止画は別途更新する。
+
+- Enclosure は Electronics と共通の比較ビューアを使用。初期値とリセットは分解0%、回転0°。
+
+- 03・04章と素材は feature/chapter-03-04 の 0551eed から自宅版のメニューを維持して統合。01章では MS60B-Red の画面を外し、共通液晶に BassDrive.png を表示。配線は省略。

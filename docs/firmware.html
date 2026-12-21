@@ -6,7 +6,7 @@
     <title>Firmware | My MultiStomp</title>
     <meta
       name="description"
-      content="MS-60B で確認した6枠のエフェクト。機種選びと非公式の書き換えに伴う注意点。"
+      content="ベース用のMS-60Bに、ギター用のMS-50G v3.10を書き込んでみました。目当ては、ひとつのパッチで使える6つのエフェクト枠です。"
     />
     <meta name="theme-color" content="#0b0d10" />
     <meta property="og:title" content="Firmware | My MultiStomp" />
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="ja_JP" />
     <meta
       property="og:description"
-      content="MS-60B で確認した6枠のエフェクト。機種選びと非公式の書き換えに伴う注意点。"
+      content="ベース用のMS-60Bに、ギター用のMS-50G v3.10を書き込んでみました。目当ては、ひとつのパッチで使える6つのエフェクト枠です。"
     />
     <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/assets/og.jpg" />
     <meta property="og:url" content="https://akaisotaro.github.io/my-multistomp/firmware.html" />
@@ -29,6 +29,45 @@
     />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./js/site.js"></script>
+    <style>
+      .firmware .sound { display:none }
+      .firmware .chapter { padding-block:clamp(32px,5vw,80px) }
+      .firmware .heading p { max-width:24em }
+      .firmware .drive { background:transparent; margin:0; text-align:center }
+      .drive figcaption { margin-top:20px; font:12px/1.6 var(--mono); letter-spacing:.04em }
+      .face {
+        width:min(88%,370px); margin:auto; padding:26px 0 0; border-radius:17px 17px 11px 11px;
+        background:linear-gradient(110deg,#86203e,#b63454 36%,#821d39 94%);
+        box-shadow:inset 1px 2px 3px #ffb1c5aa,inset -2px -3px 5px #320516,0 18px 32px #0008;
+      }
+      .glass { position:relative; width:68%; margin:auto; border:5px solid #481423; border-radius:6px;
+        box-shadow:0 2px 2px #fd8ba9aa,0 -3px 4px #420718; overflow:hidden }
+      .glass img { display:block; width:100%; height:auto }
+      .glass::after { content:""; position:absolute; inset:0; box-shadow:inset 1px 3px 9px #17213799;
+        background:linear-gradient(110deg,transparent 58%,#ffffff38 58.3%,transparent 83%) }
+      .dials { margin-top:25px; display:flex; justify-content:space-evenly; padding:4% 0 5%;
+        background:linear-gradient(#550c24,#922540 14%,#65122b); border-radius:0 0 10px 10px }
+      .dials i { width:17%; aspect-ratio:1; border-radius:50%; background:repeating-conic-gradient(#101216 0deg 5deg,#383940 6deg 9deg);
+        box-shadow:0 5px 8px #21060e,0 0 0 3px #31141d; padding:1.2% }
+      .dials i::before { content:""; display:block; height:100%; border-radius:50%; background:linear-gradient(145deg,#47484e,#111217 80%); box-shadow:inset 1px 1px 2px #ffffff42 }
+      .fx-list { width:100%; table-layout:fixed; border-collapse:collapse; margin:32px 0 16px; text-align:center; font:13px/1.5 var(--mono) }
+      .fx-list caption { text-align:left; font:bold 18px/1.5 var(--mono); padding-bottom:12px }
+      .fx-list caption span + span { display:inline-block; vertical-align:middle; width:calc(100% - 65px) }
+      .fx-list small { display:block; color:#bdc6cf; font:13px/1.6 system-ui,sans-serif }
+      .fx-list th,.fx-list td { border-bottom:1px solid var(--line); padding:9px 0; font-weight:400; color:#bdc6cf }
+      .fx-list tr th:first-child { width:16% }
+      .fx-list thead { background:var(--panel) }
+      .fx-list td strong { display:block; font-size:16px }
+      .mini-fx { display:inline-grid; place-items:center; vertical-align:middle; gap:4px; margin-right:12px;
+        background:var(--ink); color:#11161c; width:48px; padding:7px 0; border-radius:5px;
+        box-shadow:inset 0 -3px #0003; font:bold 10px var(--mono) }
+      .mini-fx::before,.mini-fx::after { content:""; background:currentColor; border-radius:50%; width:7px; height:7px }
+      .mini-fx::before { box-shadow:-12px 0,12px 0 }
+      .mini-fx::after { border:2px solid #fff9; margin:2px 0 }
+      .firmware .story p a { color:var(--blue); text-decoration:underline; text-underline-offset:3px }
+      .firmware .story h2 span { letter-spacing:.08em }
+      @media(max-width:880px){ .firmware .chapter {display:block} .firmware .drive { margin-top:34px } }
+    </style>
   </head>
   <body class="article firmware">
     <a class="skip" href="#main">本文へ</a>
@@ -37,6 +76,10 @@
         <img src="./assets/stomp.svg" width="35" height="31" alt="" />
         My MultiStomp
       </a>
+      <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false" type="button">
+        <i></i>
+        <i></i>
+      </button>
       <nav id="menu" aria-label="メイン">
         <a href="./electronics.html">
           <span>01</span>
@@ -55,60 +98,46 @@
           Gallery
         </a>
       </nav>
-      <button class="sound" aria-label="操作音" aria-pressed="false">
-        <span aria-hidden="true">
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-        </span>
-        Sound
-        <b>Off</b>
-      </button>
-      <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false">
-        <i></i>
-        <i></i>
-      </button>
     </header>
     <main id="main">
       <div class="chapter">
         <div class="heading">
           <span class="number">03</span>
           <h1>Firmware</h1>
-          <p>MS-60B で確認した6枠のエフェクト。機種選びと非公式の書き換えに伴う注意点。</p>
+          <p>ベース用のMS-60Bに、ギター用のMS-50G v3.10を書き込んでみました。目当ては、ひとつのパッチで使える6つのエフェクト枠です。</p>
         </div>
-        <section class="patch" aria-label="6枠の表示デモ">
-          <div class="lcd">
-            <div>
-              <span>PATCH 01</span>
-              <b>GUITAR</b>
-            </div>
-            <div class="slots"></div>
-            <output aria-live="polite">01 / 06</output>
+        <figure class="drive">
+          <div class="face">
+            <div class="glass"><img src="./assets/BassDrive.png" width="840" height="620" alt="BassDriveの液晶画面。Bass、Trebl、Preseの3つのつまみが並ぶ。" /></div>
+            <div class="dials" aria-hidden="true"><i></i><i></i><i></i></div>
           </div>
-          <div class="patchButtons">
-            <button aria-pressed="true">Guitar</button>
-            <button aria-pressed="false">Bass</button>
-          </div>
-          <p class="note">枠をタップして種類を変更。実機の音声や保存データを使わない表示例です。</p>
-        </section>
+          <figcaption>MS-60B　／　BassDrive の表示イメージ</figcaption>
+        </figure>
       </div>
       <aside class="warning">
         <strong>書き換えの前に</strong>
         <p>
-          非公式の改造です。機器の故障やデータ消失の恐れがあります。作業前に必ずパッチや設定をバックアップし、元のバージョンと復旧方法を確認してください。
+          非公式の改造です。機器の故障やデータ消失の恐れがあります。
+          大切なパッチや設定は、作業前に控えておきましょう。ローランドも自社製品の改造について注意を呼びかけています。
+          <a href="https://www.roland.com/jp/support/support_news/2611041600/" target="_blank" rel="noopener noreferrer" style="color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em">ローランド公式「製品の改造に関するご案内」↗</a>
         </p>
       </aside>
       <section class="story">
         <h2>
-          <span>01</span>
-          MS-60B を選んだ理由
+          <span>03-1</span>書き換え理由
         </h2>
         <div>
           <p>
-            初めに使っていたのは MS-100BT。より安く手に入る MS-60B
-            の基板でも、やりたかったことができると分かり、今回のベースに選びました。
+            以前使っていたMS-100BTで気に入っていたのが、ギター・ベース用エフェクトをあわせて最大6つのエフェクトを並べられるところ。
+            有志のプロジェクトを見つけ、余っていたMS-60Bの改造を試しました。
+          </p>
+          <h3>6枠に増やす</h3>
+          <p>まず、PCからMS-50G v3.10を書き込んで、1つのパッチで使える枠を6つに増やしました。</p>
+          <h3>エフェクトバイキング</h3>
+          <p>ここからが楽しみだった「エフェクトバイキング」です。
+            MS-50Gで選べるエフェクトを、ベース用ものも含めて選び直すことができます。
+            <a href="https://zoomeffectmanager.com/en/download/">Zoom Effect Manager</a>で、容量表示を見ながら本体に入れたいエフェクトを選びます。
+            モノラルで使うのでステレオ用を減らしたり、MS-60Bに入っていないエフェクトをいくつか試せるようにすることができます。
           </p>
           <dl>
             <div>
@@ -128,35 +157,80 @@
       </section>
       <section class="story">
         <h2>
-          <span>02</span>
-          6つの枠を使う
+          <span>03-2</span>6枠で音を組み立てる
         </h2>
         <div>
-          <p>
-            <strong>実機で確認済み</strong>
-            　今回の MS-60B 基板では、MS-50G v3.10
-            への変更と、6枠での動作を確認しました。すべての組み合わせや個体での動作は保証できません。
-          </p>
-          <h3>Zoom Effect Manager</h3>
-          <p>
-            MultiStomp
-            に入れるエフェクトを管理する非公式ツールです。使う機種とバージョンで対応状況が変わるため、個別の書き換え手順は確認できた範囲で後日掲載します。
-          </p>
-          <h3>ギターとベースで選び分ける</h3>
-          <p>
-            ギターなら歪みとディレイで音の広がりを、ベースならコンプレッサーとEQで音量や低音の輪郭を意識してみてください。上の液晶で楽器を切り替えると、6枠の並べ方を試せます。
-          </p>
+          <h3>ベース用の6枠セッティング</h3>
+          <p>入力側から01〜06の順に並べます。まずは01〜03をオン、04〜06をオフにして弾いてみてください。次に、同じフレーズを弾きながら04から順にオンにすると、揺れや余韻の違いが分かります。</p>
+          <p class="note">表の左・中央・右は本体の3つのノブです。Pageごとに上から入力してください。数値の0はそのまま設定し、「—」は設定項目がないので飛ばします。</p>
+          <p class="note">この6枠は書き換え後を想定した作例です。以前のMS-100BTの保存値やメーカー推奨値ではありません。6種類の同時動作は実機未確認です。</p>
+          <table class="fx-list">
+            <caption><span class="mini-fx" aria-hidden="true" style="--ink:#93dfed">COMP</span><span>01　M Comp<small>強く弾いた音の飛び出しを抑える。</small></span></caption>
+            <thead><tr><th scope="col">Page</th><th scope="col">左</th><th scope="col">中央</th><th scope="col">右</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">01</th><td>THRSH<strong>25</strong></td><td>Ratio<strong>3</strong></td><td>Level<strong>100</strong></td></tr>
+              <tr><th scope="row">02</th><td>ATTCK<strong>5</strong></td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <table class="fx-list">
+            <caption><span class="mini-fx" aria-hidden="true" style="--ink:#ff946e">DRIVE</span><span>02　BassDrive<small>原音を残しながら、軽く歪ませる。</small></span></caption>
+            <thead><tr><th scope="col">Page</th><th scope="col">左</th><th scope="col">中央</th><th scope="col">右</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">01</th><td>Bass<strong>+1</strong></td><td>Trebl<strong>0</strong></td><td>Prese<strong>+1</strong></td></tr>
+              <tr><th scope="row">02</th><td>Gain<strong>25</strong></td><td>Blend<strong>35</strong></td><td>Level<strong>90</strong></td></tr>
+              <tr><th scope="row">03</th><td>Mid<strong>+1</strong></td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <table class="fx-list">
+            <caption><span class="mini-fx" aria-hidden="true" style="--ink:#f1cd76">EQ</span><span>03　Ba GEQ<small>800Hzを少し持ち上げて音の輪郭を出す。</small></span></caption>
+            <thead><tr><th scope="col">Page</th><th scope="col">左</th><th scope="col">中央</th><th scope="col">右</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">01</th><td>50Hz<strong>−2</strong></td><td>120Hz<strong>+1</strong></td><td>400Hz<strong>0</strong></td></tr>
+              <tr><th scope="row">02</th><td>500Hz<strong>0</strong></td><td>800Hz<strong>+2</strong></td><td>4.5kHz<strong>+1</strong></td></tr>
+              <tr><th scope="row">03</th><td>10kHz<strong>0</strong></td><td>Level<strong>100</strong></td><td>—</td></tr>
+            </tbody>
+          </table>
+          <table class="fx-list">
+            <caption><span class="mini-fx" aria-hidden="true" style="--ink:#aaa3ff">CHORUS</span><span>04　Ba Chorus<small>伸ばした音にゆっくりとした揺れを足す。</small></span></caption>
+            <thead><tr><th scope="col">Page</th><th scope="col">左</th><th scope="col">中央</th><th scope="col">右</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">01</th><td>Depth<strong>25</strong></td><td>Rate<strong>10</strong></td><td>Mix<strong>20</strong></td></tr>
+              <tr><th scope="row">02</th><td>LoCut<strong>800Hz</strong></td><td>Level<strong>100</strong></td><td>PreD<strong>OFF</strong></td></tr>
+            </tbody>
+          </table>
+          <table class="fx-list">
+            <caption><span class="mini-fx" aria-hidden="true" style="--ink:#8cdebc">DELAY</span><span>05　Delay<small>フレーズの隙間に、短い反復を入れる。</small></span></caption>
+            <thead><tr><th scope="col">Page</th><th scope="col">左</th><th scope="col">中央</th><th scope="col">右</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">01</th><td>Time<strong>300ms</strong></td><td>F.B<strong>15</strong></td><td>Mix<strong>12</strong></td></tr>
+              <tr><th scope="row">02</th><td>HiDMP<strong>6</strong></td><td>P-P<strong>MONO</strong></td><td>Level<strong>100</strong></td></tr>
+              <tr><th scope="row">03</th><td>Tail<strong>ON</strong></td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <table class="fx-list">
+            <caption><span class="mini-fx" aria-hidden="true" style="--ink:#ffa8ce">ROOM</span><span>06　Room<small>音の切れ目に短い余韻を残す。</small></span></caption>
+            <thead><tr><th scope="col">Page</th><th scope="col">左</th><th scope="col">中央</th><th scope="col">右</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">01</th><td>Decay<strong>6</strong></td><td>Tone<strong>5</strong></td><td>Mix<strong>10</strong></td></tr>
+              <tr><th scope="row">02</th><td>PreD<strong>15</strong></td><td>Level<strong>100</strong></td><td>Tail<strong>ON</strong></td></tr>
+            </tbody>
+          </table>
+          <p>最後に、同じ強さで弾きながらオンとオフを比べます。歪みを入れたときだけ音量が上がるなら、BassDriveのPage 02、右のLevelを90から少しずつ下げてみてください。</p>
+          <p class="note">項目名と設定範囲の参考資料　<a href="https://zoomcorp.com/media/documents/J_MS-60B_FX-list_v2_0.pdf">ZOOM公式 MS-60B エフェクトリスト Ver.2（PDF）</a></p>
         </div>
       </section>
       <section class="story">
         <h2>
-          <span>03</span>
-          失敗と復旧の記録
+          <span>03-3</span>書き換え手順
         </h2>
         <div>
-          <p>
-            失敗時の症状、使用バージョン、復旧の経緯は記録を確認中です。このサイトでは他者のファームウェア本体を配布しません。
-          </p>
+          <p>USB mini-BケーブルとZoom Effect ManagerをインストールしたPCが必要です。</p>
+          <h3>上下ボタンで更新モードに入る</h3>
+          <p>電源を切った状態で十字ボタンの上と下を押しながら、USBケーブルでPCにつなぎます。液晶に「FIRMWARE UPDATE」と表示されたら、書き込みを受け付ける状態です。</p>
+          <h3>書き込んで、起動を確認する</h3>
+          <p>Zoom Effect ManagerでMS-50G v3.10を書き込みました。書き込みが完了してから再起動し、ロゴ表示まで進むことを確認しました。</p>
+          <h3>初期化</h3>
+          <p>一番左のノブを押し込みながら電源を入れると、「All Initialize」の確認画面が開きます。エフェクト表示まで進み、6枠使えるようになります。</p>
         </div>
       </section>
     </main>

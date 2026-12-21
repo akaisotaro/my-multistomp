@@ -34,7 +34,7 @@ export async function mount(host, initial, onMove) {
         board = mesh;
         root.add(board);
       } else {
-        product = instrument(mesh);
+        product = await instrument(mesh);
         root.add(product.group);
       }
       request();

@@ -34,6 +34,10 @@
         <img src="./assets/stomp.svg" width="35" height="31" alt="" />
         My MultiStomp
       </a>
+      <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false" type="button">
+        <i></i>
+        <i></i>
+      </button>
       <nav id="menu" aria-label="メイン">
         <a href="./electronics.html">
           <span>01</span>
@@ -52,172 +56,161 @@
           Gallery
         </a>
       </nav>
-      <button class="sound" aria-label="操作音" aria-pressed="false">
-        <span aria-hidden="true">
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-        </span>
-        Sound
-        <b>Off</b>
-      </button>
-      <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false">
-        <i></i>
-        <i></i>
-      </button>
     </header>
     <main id="main">
-      <div class="crosses" aria-hidden="true">
-        <i></i>
-        <i></i>
-        <i></i>
-        <i></i>
-      </div>
-      <div class="intro">
-        <h1>
-          <span>
-            My
-            <button class="wave" aria-label="波形を動かす（操作音オンで演奏）" title="波形を動かす（操作音オンで演奏）">
-              <i style="--n: 1; --i: 0"></i>
-              <i style="--n: 1; --i: 1"></i>
-              <i style="--n: 2; --i: 2"></i>
-              <i style="--n: 4; --i: 3"></i>
-              <i style="--n: 2; --i: 4"></i>
-              <i style="--n: 6; --i: 5"></i>
-              <i style="--n: 10; --i: 6"></i>
-              <i style="--n: 5; --i: 7"></i>
-              <i style="--n: 3; --i: 8"></i>
-              <i style="--n: 7; --i: 9"></i>
-              <i style="--n: 4; --i: 10"></i>
-              <i style="--n: 2; --i: 11"></i>
-              <i style="--n: 3; --i: 12"></i>
-              <i style="--n: 1; --i: 13"></i>
-              <i style="--n: 1; --i: 14"></i>
-              <i style="--n: 1; --i: 15"></i>
-            </button>
-          </span>
-          MultiStomp
-        </h1>
-        <p>
-          ZOOM MS-60B をベースにした、
-          <br />
-          小型マルチエフェクターの個人製作記録。
-        </p>
-      </div>
-      <section class="viewer" aria-label="3Dビューア" data-view="0">
-        <div class="scene">
-          <div
-            class="model"
-            tabindex="0"
-            role="group"
-            aria-label="3Dモデル。ドラッグまたは矢印キーで回転、Homeでリセット"
-          >
-            <img
-              src="./assets/front.webp"
-              fetchpriority="high"
-              alt="半透明のアイスブルーのケース、3つの黒いノブと5つのボタンを備えた本体の設計イメージ"
-              width="1500"
-              height="1500"
-            />
-          </div>
-          <button class="point p0" data-part="0" aria-label="上部の解説" aria-expanded="false">
-            <span></span>
-          </button>
-          <button class="point p1" data-part="1" aria-label="中央の解説" aria-expanded="false">
-            <span></span>
-          </button>
-          <button class="point p2" data-part="2" aria-label="下部の解説" aria-expanded="false">
-            <span></span>
-          </button>
-          <div class="detail" hidden>
-            <button aria-label="閉じる">×</button>
-            <strong></strong>
-            <p></p>
-          </div>
+      <div class="hero">
+        <div class="intro">
+          <h1>My<br />MultiStomp</h1>
+          <p>
+            ZOOM MS-60B 小型化の製作記録。
+          </p>
         </div>
-        <div class="toolbar">
-          <div class="switch">
-            <button class="round prev" aria-label="前の表示">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M4 12h16m-7-7 7 7-7 7" />
-              </svg>
-            </button>
-            <button class="round next" aria-label="次の表示">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M4 12h16m-7-7 7 7-7 7" />
-              </svg>
-            </button>
-            <span class="counter">
-              01
-              <i>/ 04</i>
-            </span>
-            <span class="mode" aria-live="polite">
-              本体
-              <i>・ Ice10</i>
-            </span>
-          </div>
-          <span class="drag">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+        <section class="viewer" aria-label="3Dビューア" data-view="0">
+          <div class="scene">
+            <div
+              class="model"
+              tabindex="0"
+              role="group"
+              aria-label="3Dモデル。ドラッグまたは矢印キーで回転、Homeでリセット"
             >
-              <path d="M7 7C4 8 2 9 2 12c0 3 4 5 10 5s10-2 10-5c0-2-2-4-6-5M9 4 6 7l3 3M12 14l3 3-3 3" />
-            </svg>
-            <span>Drag to rotate</span>
-          </span>
-          <div class="tools">
-            <button class="reset" aria-label="向きをリセット" title="向きをリセット">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" />
-              </svg>
+              <img
+                src="./assets/front.webp"
+                fetchpriority="high"
+                alt="半透明のアイスブルーのケース、3つの黒いノブと5つのボタンを備えた本体の設計イメージ"
+                width="1500"
+                height="1500"
+              />
+            </div>
+            <button class="point p0" data-part="0" aria-label="上部の解説" aria-expanded="false">
+              <span></span>
             </button>
-            <button class="expand" aria-label="拡大表示" title="拡大表示" aria-pressed="false">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
-              </svg>
+            <button class="point p1" data-part="1" aria-label="中央の解説" aria-expanded="false">
+              <span></span>
             </button>
+            <button class="point p2" data-part="2" aria-label="下部の解説" aria-expanded="false">
+              <span></span>
+            </button>
+            <div class="detail" hidden>
+              <button aria-label="閉じる">×</button>
+              <strong></strong>
+              <p></p>
+            </div>
           </div>
-        </div>
-      </section>
+          <div class="toolbar">
+            <div class="switch">
+              <button class="round prev" aria-label="前の表示">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button class="round next" aria-label="次の表示">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <span class="counter">
+                01
+                <i>/ 04</i>
+              </span>
+              <span class="mode" aria-live="polite">
+                本体
+                <i>・ Ice10</i>
+              </span>
+            </div>
+            <span class="drag">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7C4 8 2 9 2 12c0 3 4 5 10 5s10-2 10-5c0-2-2-4-6-5M9 4 6 7l3 3M12 14l3 3-3 3" />
+              </svg>
+              <span>Drag to rotate</span>
+            </span>
+            <div class="tools">
+              <button class="reset" aria-label="向きをリセット" title="向きをリセット">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="chapters" role="navigation" id="chapters" aria-label="各ページ">
+        <a href="./electronics.html">
+          <img class="art pcb" src="./assets/board.webp" width="1500" height="1500" alt="" />
+          <small>01</small>
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5 19 19 5M6 5h13v13" />
+          </svg>
+          <strong>Electronics</strong>
+          <span>回路と基板</span>
+        </a>
+        <a href="./enclosure.html">
+          <img class="art case" src="./assets/layers.webp" width="1500" height="1500" alt="" />
+          <small>02</small>
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5 19 19 5M6 5h13v13" />
+          </svg>
+          <strong>Enclosure</strong>
+          <span>ケースと組み立て</span>
+        </a>
+        <a href="./firmware.html">
+          <svg class="art patch-lcd" aria-hidden="true" viewBox="0 0 180 118">
+            <rect width="180" height="118" rx="7" fill="#3a443b"/>
+            <rect x="5" y="5" width="170" height="108" rx="3" fill="#b9c9ad"/>
+            <g fill="#24352b" font-family="Plex, monospace" font-weight="bold">
+              <text x="13" y="26" font-size="14">PATCH 06</text>
+              <path d="M12 34h156v2H12zM12 68h12V56h12v12h12V50h12v18h12V44h12v24h12V54h12v14h12V48h12v20h12V58h12v10h12" stroke="#24352b" fill="none" stroke-width="3"/>
+              <path d="M12 81h21v22H12zm27 0h21v22H39zm27 0h21v22H66zm27 0h21v22H93zm27 0h21v22h-21zm27 0h21v22h-21z"/>
+            </g>
+          </svg>
+          <small>03</small>
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5 19 19 5M6 5h13v13" />
+          </svg>
+          <strong>Firmware</strong>
+          <span>ファーム書き換え</span>
+        </a>
+        <a href="./gallery.html">
+          <img class="art unit" src="./assets/front.webp" width="1500" height="1500" alt="" />
+          <small>04</small>
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5 19 19 5M6 5h13v13" />
+          </svg>
+          <strong>Gallery</strong>
+          <span>写真と設計データ</span>
+        </a>
+      </div>
     </main>
   </body>
 </html>

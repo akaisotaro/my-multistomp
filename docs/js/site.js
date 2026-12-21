@@ -1,43 +1,27 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const sound = $('.sound'),
-  menu = $('.menu'),
-  header = $('header');
-let audio,
-  enabled = false;
-function tone(hz = 480, length = 0.08) {
-  if (!enabled || !audio) return;
-  const o = audio.createOscillator(),
-    gain = audio.createGain(),
-    t = audio.currentTime;
-  o.type = 'triangle';
-  o.frequency.value = hz;
-  gain.gain.setValueAtTime(0.055, t);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
-  o.connect(gain).connect(audio.destination);
-  o.start();
-  o.stop(t + length);
-}
-sound.onclick = () => {
-  if (!window.AudioContext) return;
-  audio ??= new AudioContext();
-  audio.resume();
-  enabled = !enabled;
-  sound.setAttribute('aria-pressed', enabled);
-  $('b', sound).textContent = enabled ? 'On' : 'Off';
-  tone(660, 0.24);
-};
+const header = $('header');
+const menu = $('.menu');
 function toggleMenu(open) {
   header.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', open);
+  menu.setAttribute('aria-expanded', String(open));
 }
 menu.onclick = () => toggleMenu(!header.classList.contains('open'));
 document.addEventListener('click', (e) => {
-  if (!header.contains(e.target)) toggleMenu(false);
-  if (e.target.closest('button:not(.sound),nav a')) tone();
+  if (!menu.contains(e.target)) toggleMenu(false);
 });
-$$('nav a').forEach((a, i) => {
-  a.onmouseenter = () => tone(330 + i * 110);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && header.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+header.addEventListener('focusout', e => {
+  if (e.relatedTarget && !header.contains(e.relatedTarget)) toggleMenu(false);
+});
+matchMedia('(max-width: 950px)').addEventListener('change', () => toggleMenu(false));
+window.addEventListener('pageshow', () => toggleMenu(false));
+$$('nav a, .chapters a').forEach((a) => {
   a.onclick = (e) => {
     if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
     if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -47,22 +31,6 @@ $$('nav a').forEach((a, i) => {
   };
 });
 window.addEventListener('pageshow', () => document.body.classList.remove('leaving'));
-const wave = $('.wave');
-if (wave) {
-  let n = 0;
-  wave.onclick = () => {
-    const notes = [330, 392, 440, 494, 660, 784, 880, 988];
-    tone(notes[n++ % 8], 0.4);
-    wave.classList.remove('jump');
-    void wave.offsetWidth;
-    wave.classList.add('jump');
-    if (n % 4 === 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-      $('.brand img').animate(
-        [{ transform: 'scaleX(-1)' }, { transform: 'translateY(-12px)' }, { transform: 'none' }],
-        400,
-      );
-  };
-}
 const viewer = $('.viewer');
 if (viewer) {
   const model = $('.model'),
@@ -212,7 +180,7 @@ if (viewer) {
     }
     if (!open) expand.focus({ preventScroll: true });
   }
-  expand.onclick = () => enlarge(!viewer.classList.contains('expanded'));
+  if (expand) expand.onclick = () => enlarge(!viewer.classList.contains('expanded'));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (!detail.hidden) $('button', detail).click();
@@ -279,12 +247,6 @@ if (viewer) {
   });
   observer.observe(model);
 }
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && header.classList.contains('open')) {
-    toggleMenu(false);
-    menu.focus();
-  }
-});
 if ($('.patch')) {
   const fx = ['COMP', 'DRIVE', 'AMP', 'EQ', 'DLY', 'REV', 'OCT', 'OFF'];
   const banks = [
@@ -311,7 +273,6 @@ if ($('.patch')) {
       button.onclick = () => {
         bank[j] = (bank[j] + 1) % fx.length;
         refresh();
-        tone(180 + 60 * bank[j], 0.25);
       };
       $('.slots').append(button);
     });

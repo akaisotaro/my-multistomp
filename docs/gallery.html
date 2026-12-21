@@ -23,6 +23,17 @@
     />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./js/site.js"></script>
+    <style>
+      .macros > .parts { grid-template-columns:repeat(2,minmax(0,1fr)); margin:24px 0 64px }
+      .parts article { display:flex; flex-direction:column; background:var(--panel) }
+      .parts button { width:100% }
+      .parts button img { aspect-ratio:2/1; object-fit:contain; background:#a4a8ac }
+      .parts button span { font-weight:600 }
+      .parts a { color:var(--blue); font:13px var(--mono); padding:14px 20px; margin-top:auto; border-top:1px solid var(--line); text-decoration:underline; text-underline-offset:4px }
+      .parts a:hover { color:white }
+      .parts article p { padding:0 20px 16px }
+      @media(max-width:700px){ .macros > .parts { grid-template-columns:1fr; gap:20px; margin-bottom:42px } }
+    </style>
   </head>
   <body class="article gallery">
     <a class="skip" href="#main">本文へ</a>
@@ -31,6 +42,10 @@
         <img src="./assets/stomp.svg" width="35" height="31" alt="" />
         My MultiStomp
       </a>
+      <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false" type="button">
+        <i></i>
+        <i></i>
+      </button>
       <nav id="menu" aria-label="メイン">
         <a href="./electronics.html">
           <span>01</span>
@@ -49,28 +64,13 @@
           Gallery
         </a>
       </nav>
-      <button class="sound" aria-label="操作音" aria-pressed="false">
-        <span aria-hidden="true">
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-        </span>
-        Sound
-        <b>Off</b>
-      </button>
-      <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false">
-        <i></i>
-        <i></i>
-      </button>
     </header>
     <main id="main">
       <div class="chapter">
         <div class="heading">
           <span class="number">04</span>
           <h1>Gallery</h1>
-          <p>Ice10を回して、基板や液晶を写真で観察。3Dモデルと、ケースを作るためのデータをダウンロードできます。</p>
+          <p>Ice10を回して、純正のMS-60Bと見比べてみてください。各パーツの3Dモデルと、ケースの設計データをダウンロードできます。</p>
           <div class="inspect shortcuts"><a href="#photos">実物写真 ↓</a><a href="#files">設計データ ↓</a></div>
         </div>
         <section class="viewer" aria-label="3Dビューア" data-view="0">
@@ -192,6 +192,52 @@
         </section>
       </div>
       <section class="macros" aria-label="写真と設計イメージ">
+        <h2 id="original">MS-60Bのパーツ</h2>
+        <p class="note">写真から形を起こした観察用モデルです。画像を押すと拡大できます。寸法は概算で、基板間の配線は省いています。</p>
+        <div class="parts">
+          <article>
+            <button type="button" aria-haspopup="dialog">
+              <img loading="lazy" src="./assets/MS60B-Red.jpg" alt="MS-60Bの赤色メタリックケースの3Dモデル" />
+              <span>赤色メタリックケース</span>
+            </button>
+            <a download href="./assets/MS60B-Red.glb">↓ MS60B-Red.glb</a>
+          </article>
+          <article>
+            <button type="button" aria-haspopup="dialog">
+              <img loading="lazy" src="./assets/MS60B-Base.jpg" alt="MS-60Bの裏ブタと電池ボックスの3Dモデル" />
+              <span>裏ブタと電池ボックス</span>
+            </button>
+            <a download href="./assets/MS60B-Base.glb">↓ MS60B-Base.glb</a>
+          </article>
+          <article>
+            <button type="button" aria-haspopup="dialog">
+              <img loading="lazy" src="./assets/MS60B-Encoder.jpg" alt="MS-60Bの3連エンコーダ基板の3Dモデル" />
+              <span>3連エンコーダ基板</span>
+            </button>
+            <a download href="./assets/MS60B-Encoder.glb">↓ MS60B-Encoder.glb</a>
+          </article>
+          <article>
+            <button type="button" aria-haspopup="dialog">
+              <img loading="lazy" src="./assets/MS60B-Keys.jpg" alt="MS-60Bの方向キーとフットスイッチの基板の3Dモデル" />
+              <span>方向キーとフットスイッチの基板</span>
+            </button>
+            <a download href="./assets/MS60B-Keys.glb">↓ MS60B-Keys.glb</a>
+          </article>
+          <article>
+            <button type="button" aria-haspopup="dialog">
+              <img loading="lazy" src="./assets/MS60B-Input.jpg" alt="MS-60Bの入力基板の3Dモデル" />
+              <span>入力基板</span>
+            </button>
+            <a download href="./assets/MS60B-Input.glb">↓ MS60B-Input.glb</a>
+          </article>
+          <article>
+            <button type="button" aria-haspopup="dialog">
+              <img loading="lazy" src="./assets/MS60B-Output.jpg" alt="MS-60Bの出力基板の3Dモデル" />
+              <span>出力基板</span>
+            </button>
+            <a download href="./assets/MS60B-Output.glb">↓ MS60B-Output.glb</a>
+          </article>
+        </div>
         <h2 id="photos">基板と液晶 <small>実物写真</small></h2>
         <div class="photos">
           <button data-photo aria-haspopup="dialog">
@@ -229,6 +275,25 @@
             <span>操作基板</span>
           </button>
         </div>
+        <h2 style="margin-top:56px">試作と液晶表示</h2>
+        <div class="parts">
+          <article>
+            <button type="button" data-photo aria-haspopup="dialog">
+              <img loading="lazy" src="./assets/Ice-Control-Prototype-Failed.webp" alt="右端にジャックを2つ並べた初期の操作基板" />
+              <span>動かなかった操作基板</span>
+            </button>
+            <p class="note">左に十字キー、右に入出力ジャックをまとめた試作です。動作しなかった版なので、部品配置の比較用に残しました。</p>
+            <a download href="./assets/Ice-Control-Prototype-Failed.webp">↓ 試作基板の写真（WebP）</a>
+          </article>
+          <article>
+            <button type="button" aria-haspopup="dialog">
+              <img loading="lazy" src="./assets/BassDrive.png" alt="BassDriveの3つのつまみを描いた液晶表示" />
+              <span>BassDriveの液晶表示</span>
+            </button>
+            <p class="note">03章と赤いケースの3Dモデルに使った液晶画像です。ZOOMの製品写真をもとに、画面の反射を抑えて作りました。</p>
+            <a download href="./assets/BassDrive.png">↓ BassDrive.png</a>
+          </article>
+        </div>
         <dialog aria-label="写真とCGの拡大表示">
           <button aria-label="閉じる" autofocus>×</button>
           <img src="./assets/front.webp" alt="Ice10の設計モデル" />
@@ -237,7 +302,7 @@
       </section>
       <section class="story">
         <h2>
-          <span>01</span>
+          <span>04-1</span>
           どのデータを使う？
         </h2>
         <div>
@@ -248,10 +313,11 @@
       </section>
       <section class="story" id="files">
         <h2>
-          <span>02</span>
+          <span>04-2</span>
           設計データ
         </h2>
         <div>
+          <p>純正パーツのGLBは<a href="#original">MS-60Bのパーツ</a>から個別に入手できます。</p>
           <p>Ice10は試作版です。印刷前にノズル径、配置、サポートを確認してください。基板のGLBは観察用で、穴位置や部品寸法の設計には使えません。</p>
           <dl>
             <div>

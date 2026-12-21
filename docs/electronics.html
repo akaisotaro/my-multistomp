@@ -29,6 +29,8 @@
     />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./js/site.js"></script>
+    <link rel="stylesheet" href="./compare.css" />
+    <script type="module" src="./js/compare.js"></script>
   </head>
   <body class="article electronics">
     <a class="skip" href="#main">本文へ</a>
@@ -37,6 +39,10 @@
         <img src="./assets/stomp.svg" width="35" height="31" alt="" />
         My MultiStomp
       </a>
+      <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false" type="button">
+        <i></i>
+        <i></i>
+      </button>
       <nav id="menu" aria-label="メイン">
         <a href="./electronics.html" aria-current="page">
           <span>01</span>
@@ -55,122 +61,24 @@
           Gallery
         </a>
       </nav>
-      <button class="sound" aria-label="操作音" aria-pressed="false">
-        <span aria-hidden="true">
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-        </span>
-        Sound
-        <b>Off</b>
-      </button>
-      <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false">
-        <i></i>
-        <i></i>
-      </button>
     </header>
     <main id="main">
-      <div class="chapter">
-        <div class="heading">
-          <span class="number">01</span>
-          <h1>Electronics</h1>
-          <p>音を作る基板はそのままに。入出力と操作を担う4枚の基板を、手のひらに収まる1枚にまとめました。</p>
-          <div class="inspect" role="group" aria-label="基板を見比べる">
-            <button data-inspect="2" aria-pressed="true">メイン基板</button>
-            <button data-inspect="3" aria-pressed="false">操作基板</button>
-            <button data-inspect="front" aria-pressed="false">表の写真</button>
-            <button data-inspect="back" aria-pressed="false">裏の写真</button>
-          </div>
-          <p class="legend" aria-live="polite">D237　60 × 75 mm　写真から作成した3Dモデル</p>
+      <div class="compare-title">
+        <h1><span>01</span> Electronics</h1>
+        <p>メイン基板はそのままに、音声入出力と操作を担う4枚の基板を1枚に集約しました。</p>
+      </div>
+      <section class="compare" data-fixed-zoom data-roll="0" data-unit="stock" aria-labelledby="stock-title">
+        <div class="unit-name">
+          <small>ORIGINAL</small>
+          <h2 id="stock-title">MS-60B</h2>
+          <p>音声入力、出力、5ボタン、3ロータリエンコーダの4枚。</p>
         </div>
-        <section class="viewer" aria-label="3Dビューア" data-view="2">
-          <div class="scene">
-            <div
-              class="model"
-              tabindex="0"
-              role="group"
-              aria-label="3Dモデル。ドラッグまたは矢印キーで回転、Homeでリセット"
-            >
-              <img
-                src="./assets/board.webp"
-                fetchpriority="high"
-                alt="メイン基板の説明用モデル"
-                width="1500"
-                height="1500"
-              />
-            </div>
-            <img class="board-photo" hidden alt="" />
-            <button class="point p0" data-part="0" aria-label="上部の解説" aria-expanded="false">
-              <span></span>
-            </button>
-            <button class="point p1" data-part="1" aria-label="中央の解説" aria-expanded="false">
-              <span></span>
-            </button>
-            <button class="point p2" data-part="2" aria-label="下部の解説" aria-expanded="false">
-              <span></span>
-            </button>
-            <div class="detail" hidden>
-              <button aria-label="閉じる">×</button>
-              <strong></strong>
-              <p></p>
-            </div>
+        <div class="unit-stage">
+          <div class="unit-view">
+            <img src="./assets/stock-open.webp" alt="MS-60Bの分解模式図" />
           </div>
-          <div class="toolbar">
-            <div class="switch">
-              <button class="round prev" aria-label="前の表示">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M4 12h16m-7-7 7 7-7 7" />
-                </svg>
-              </button>
-              <button class="round next" aria-label="次の表示">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M4 12h16m-7-7 7 7-7 7" />
-                </svg>
-              </button>
-              <span class="counter">
-                03
-                <i>/ 04</i>
-              </span>
-              <span class="mode" aria-live="polite">
-                基板
-                <i>・ D237</i>
-              </span>
-            </div>
-            <span class="drag">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M7 7C4 8 2 9 2 12c0 3 4 5 10 5s10-2 10-5c0-2-2-4-6-5M9 4 6 7l3 3M12 14l3 3-3 3" />
-              </svg>
-              <span>Drag to rotate</span>
-            </span>
-            <div class="tools">
-              <button class="reset" aria-label="向きをリセット" title="向きをリセット">
-                <svg
+          <button class="unit-reset" type="button" aria-label="MS-60Bをリスタート" title="リスタート" disabled>
+            <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -181,9 +89,26 @@
                 >
                   <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" />
                 </svg>
-              </button>
-              <button class="expand" aria-label="拡大表示" title="拡大表示" aria-pressed="false">
-                <svg
+          </button>
+        </div>
+        <div class="unit-controls">
+          <label for="stock-0">分解<output for="stock-0">100%</output></label>
+          <input id="stock-0" aria-label="MS-60Bの分解" type="range" min="0" max="100" value="100" autocomplete="off" disabled />
+          <small>写真をもとにした参考モデルです。配置は概略で、配線は省略しています。</small>
+        </div>
+      </section>
+      <section class="compare" data-fixed-zoom data-roll="0" data-unit="ice" aria-labelledby="ice-title">
+        <div class="unit-name">
+          <small>CUSTOM</small>
+          <h2 id="ice-title">Ice10</h2>
+          <p>入出力と操作を1枚の自作基板に集約。</p>
+        </div>
+        <div class="unit-stage">
+          <div class="unit-view">
+            <img src="./assets/ice-open.webp" alt="Ice10のCAD分解図" />
+          </div>
+          <button class="unit-reset" type="button" aria-label="Ice10をリスタート" title="リスタート" disabled>
+            <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -192,27 +117,31 @@
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+                  <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" />
                 </svg>
-              </button>
-            </div>
-          </div>
-          <div class="rotation">
-            <label for="turn">左右に回す</label>
-            <input type="range" id="turn" min="-180" max="180" value="0" />
-            <output for="turn">0°</output>
-          </div>
-        </section>
-      </div>
+          </button>
+        </div>
+        <div class="unit-controls">
+          <label for="ice-0">分解<output for="ice-0">100%</output></label>
+          <input id="ice-0" aria-label="Ice10の分解" type="range" min="0" max="100" value="100" autocomplete="off" disabled />
+          <small>設計CADを使用。液晶表示はイメージです。</small>
+        </div>
+      </section>
       <section class="story">
-        <h2>
-          <span>01</span>
-          4枚を1枚に
-        </h2>
+        <h2><span>01</span>純正の基板構成</h2>
         <div>
-          <p>
-            純正の中身を見てみると、音を処理するメイン基板のほかに、入力、出力、ボタン、エンコーダ用の基板がそれぞれあります。小さなケースに収めるために、この4つの役割を1枚の操作基板に集めました。
-          </p>
+          <p>MS-60Bの中には、音を処理するメイン基板が1枚と、入出力や操作を受け持つ基板が4枚あります。上の赤いMS-60Bの分解図で、液晶の下に並ぶ緑の板がその4枚です。</p>
+          <h3>音はどこを通る？</h3>
+          <p>ベースからの信号は、入力基板を通ってメイン基板に届きます。中央の黒いチップ「ZFX-IV」が音にエフェクトをかけ、処理した音が出力基板を通ってアンプへ向かいます。</p>
+          <h3>音を変える操作はどこから届く？</h3>
+          <p>ボタンを押すと、ボタン基板からメイン基板へ操作が伝わります。つまみを回したときに、回した向きや量を伝えるのがエンコーダ基板です。</p>
+          <p class="note"><a href="./gallery.html#photos">メイン基板と液晶の表裏を写真で見る</a></p>
+        </div>
+      </section>
+      <section class="story">
+        <h2><span>02</span>4枚を1枚に</h2>
+        <div>
+          <p>Ice10でも、音を作るのは純正のメイン基板です。液晶も流用し、周りの4枚が担っていた機能を、56 × 28 mmの自作操作基板にまとめました。</p>
           <figure class="board-pair">
             <div>
               <a href="./gallery.html#photos"><img loading="lazy" src="./assets/main-front.webp" alt="メイン基板の表。中央にZFX-IV、下端に白いコネクタ" /></a>
@@ -220,33 +149,39 @@
             </div>
             <figcaption>左はMS-60Bのメイン基板。中央にある黒い正方形が、音を処理するZFX-IVです。右は自作の操作基板の設計モデルです。</figcaption>
           </figure>
-          <figure class="diagram">
-            <div>
-              <span>入力</span>
-              <span>出力</span>
-              <span>ボタン</span>
-              <span>エンコーダ</span>
-            </div>
-            <b>↓</b>
-            <strong>操作基板　56 × 28 mm</strong>
-            <em>↕</em>
-            <strong>メイン基板　60 × 75 mm</strong>
-            <figcaption>機能のまとまりを示す概念図。端子の配線図ではありません。</figcaption>
-          </figure>
-          <p>
-            足元から手元へ。電池、フットスイッチ、ステレオ入出力を省き、つまみとボタンで操作する構成にしました。
-          </p>
+          <table class="board-map">
+            <thead><tr><th scope="col">純正の4枚</th><th scope="col">自作の操作基板上の部品</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">入力基板</th><td>右端の入力ジャック。ベースからの信号を受け取ります。</td></tr>
+              <tr><th scope="row">出力基板</th><td>左端の出力ジャック。処理した音をアンプに送ります。</td></tr>
+              <tr><th scope="row">ボタン基板</th><td>左側に十字に並べた5個のスイッチ。上下左右と中央を独立して押せます。</td></tr>
+              <tr><th scope="row">エンコーダ基板</th><td>中央から右へ斜めに並べた3個のエンコーダ。純正のノブキャップを取り付けます。</td></tr>
+            </tbody>
+          </table>
+          <p>手で操作する前提で、電池とフットスイッチを省きました。入出力もモノラルに絞り、左右の端にジャックを1つずつ配置しています。</p>
         </div>
       </section>
       <section class="story">
-        <h2>
-          <span>02</span>
-          つまみを読む回路
-        </h2>
+        <h2><span>03</span>基板の設計と発注</h2>
         <div>
-          <p>
-            つまみの下にあるロータリーエンコーダは、回した向きや量を電気信号で伝える部品です。一般的な2相式では、AとBの信号が切り替わる順番から回転方向を読み取ります。
-          </p>
+          <h3>EasyEDA Proで回路と配置を決める</h3>
+          <p>自作の操作基板はEasyEDA Proで設計しました。まず回路図で、ジャックやスイッチのどの端子をメイン基板につなぐか決めます。次にPCB図で、実際の基板に部品を並べ、端子同士を配線します。</p>
+          <h3>原寸で指とプラグの余裕を確かめる</h3>
+          <p>操作基板の幅は56 mm。左右にジャックを置き、5つのスイッチを左に寄せました。残った場所に3つの軸を斜めに並べると、基板の手前に配線をつなぐ場所ができます。</p>
+          <p>同じように作るなら、部品を発注する前にPCB図を原寸で印刷して、手元のノブを置いてみてください。隣のノブに指が当たらないか、ジャックの先にプラグが入るかを確かめられます。</p>
+
+          <h3>JLCPCBに基板の製造を依頼する</h3>
+          <p>設計した基板を形にする工程です。EasyEDA Proから基板の外形や銅箔のパターン、穴の位置を含む製造データを出力し、JLCPCBの注文画面にアップロードします。</p>
+          <p>今回の設計には、上下に折り取る部分があります。発注前のプレビューでは、折り取った後に残る部分が56 × 28 mmになるか、ジャックやエンコーダの穴が抜けているかを確認します。</p>
+          <p class="note">今回の製造データ、発注時の設定、部品の型番と費用は準備中です。</p>
+        </div>
+      </section>
+      <section class="story">
+        <h2><span>04</span>試作での失敗例</h2>
+        <div>
+          <h3>1枚目は、つまみを回しても反応しなかった</h3>
+          <p>初回の自作基板では、エンコーダの回路図を取り違えていました。基板に部品が収まっても、端子の役割と配線が合っていなければ、回転を正しく読み取れません。</p>
+          <p>一般的な2相式エンコーダは、AとBの信号が切り替わる順番で回転方向を伝えます。下の例ではAが先に立ち上がります。逆に回すとBが先になります。</p>
           <figure class="signal">
             <svg
               viewBox="0 0 420 100"
@@ -259,77 +194,11 @@
             </svg>
             <figcaption>2相の信号の例。実際の回路図は準備中です。</figcaption>
           </figure>
-          <h3>1枚目は、回しても反応しなかった</h3>
-          <p>
-            初回の自作基板は、エンコーダの回路図を取り違えて動きませんでした。部品の外見が同じでも、回路図の記号と実物の端子がどう対応するかは要確認です。
-          </p>
+          <p>発注前に、部品のデータシート、回路図の端子番号、PCB図のパッド番号を順に照らし合わせます。部品を上から見た図か、端子側から見た図かにも注意してください。</p>
           <h3>ノイズとプラグの関係</h3>
           <p>
             今回の構成では、TRSプラグのR（リング）をGNDにつなぐとノイズが減りました。接続先によってはリングにも出力信号があります。ほかの機器で同じ接続をすると出力を短絡する恐れがあります。
           </p>
-        </div>
-      </section>
-      <section class="story">
-        <h2>
-          <span>03</span>
-          設計と発注
-        </h2>
-        <div>
-          <p>
-            操作基板の設計には EasyEDA Pro
-            を使いました。回路図は「どことどこをつなぐか」、PCB図は「どこに部品を置き、どこに配線を通すか」を表します。
-          </p>
-          <h3>まず、指とプラグの位置を決める</h3>
-          <p>操作基板の幅は56 mm。左右にジャックを置き、5つのスイッチを左に寄せました。残った場所に3つの軸を斜めに並べると、基板の手前に配線をつなぐ場所ができます。</p>
-          <p>同じように作るなら、部品を発注する前にPCB図を原寸で印刷して、手元のノブを置いてみてください。隣のノブに指が当たらないか、ジャックの先にプラグが入るかを確かめられます。</p>
-          <h3>JLCPCB への発注</h3>
-          <p>発注時に使う製造データ、基板の仕様、注文画面の記録は準備中です。</p>
-        </div>
-      </section>
-      <section class="story">
-        <h2>
-          <span>04</span>
-          主要部品と費用
-        </h2>
-        <div>
-          <figure class="display-pair">
-            <div>
-              <img loading="lazy" width="1519" height="2048" src="./assets/display-front.webp" alt="元の液晶と、下端から伸びるフレキケーブル" />
-              <img loading="lazy" width="1519" height="2048" src="./assets/display-back.webp" alt="白い裏面と、四隅の突起" />
-            </div>
-            <figcaption>液晶の表と裏。ケーブルを除く厚さは4 mm、四隅は4.2 mm。ケースの窓を決めるときは、表示領域と外形を分けて測ります。</figcaption>
-          </figure>
-          <dl>
-            <div>
-              <dt>メイン基板</dt>
-              <dd>ZOOM MS-60B　1枚</dd>
-            </div>
-            <div>
-              <dt>操作基板</dt>
-              <dd>自作　1枚</dd>
-            </div>
-            <div>
-              <dt>液晶</dt>
-              <dd>43 × 37 mm　1枚</dd>
-            </div>
-            <div>
-              <dt>表示領域</dt>
-              <dd>42 × 31 mm</dd>
-            </div>
-            <div>
-              <dt>ロータリーエンコーダ</dt>
-              <dd>3個、純正ノブキャップ使用</dd>
-            </div>
-            <div>
-              <dt>独立ボタン</dt>
-              <dd>角丸正方形　5個</dd>
-            </div>
-            <div>
-              <dt>部品の型番・製作費</dt>
-              <dd>集計資料を準備中</dd>
-            </div>
-          </dl>
-          <p class="note">基板ビューでは、表裏の写真から作ったD237の立体モデルを回して観察できます。細かな部品は簡略化しています。<a href="./gallery.html#photos">実物写真と見比べる</a></p>
         </div>
       </section>
     </main>
