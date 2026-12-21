@@ -1,8 +1,12 @@
-# My MultiStomp
+[My MultiStomp](https://akaisotaro.github.io/my-multistomp/)
 
-ZOOM MS-60B をベースに、小型のマルチエフェクターを手作りする個人プロジェクトの記録です。株式会社ズームの公式サイトではありません。
+ZOOM MS-60B を小型した個人プロジェクトの記録です。
 
-## サイトの確認
+<img width="932" height="425" alt="スクリーンショット 2026-12-21 221617" src="https://github.com/user-attachments/assets/0860d46f-ad63-4988-95e7-ffb60c63153a" />
+
+
+
+<!-- ## サイトの確認
 
 リポジトリ直下で次のコマンドを実行し、[ローカルの入口](http://localhost:3000/) をブラウザで開きます。ビルドや npm install は不要です。JavaScript のモジュールを使うため、HTML のダブルクリックではなく HTTP で確認してください。
 
@@ -40,4 +44,4 @@ python3 -m http.server 3000 --directory docs
 
 ## 同梱ライブラリ
 
-Three.js 0.174.0 と同版のアドオンを同梱しています。アドオンの import はローカル相対パスに変更しました。ライセンスは [MIT](docs/vendor/THREE-LICENSE.txt) です。Inter（Fontsource Variable 5.3.2）、IBM Plex Mono（Fontsource 5.3.2）、Silkscreen（Fontsource 5.3.1）は Latin のみを使い、各ライセンスを `docs/fonts/` に同梱しています。日本語は端末のゴシック体です。
+Three.js 0.174.0 と同版のアドオンを同梱しています。アドオンの import はローカル相対パスに変更しました。ライセンスは [MIT](docs/vendor/THREE-LICENSE.txt) です。Inter（Fontsource Variable 5.3.2）、IBM Plex Mono（Fontsource 5.3.2）、Silkscreen（Fontsource 5.3.1）は Latin のみを使い、各ライセンスを `docs/fonts/` に同梱しています。日本語は端末のゴシック体です。 -->
