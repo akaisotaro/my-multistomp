@@ -67,6 +67,7 @@ if (viewer) {
     loading;
   const points = $$('.point');
   function close() {
+    if (!detail) return;
     detail.hidden = true;
     points.forEach((el) => el.setAttribute('aria-expanded', 'false'));
   }
@@ -88,7 +89,7 @@ if (viewer) {
         $('button', detail).focus({ preventScroll: true });
       }),
   );
-  $('button', detail).onclick = () => {
+  if (detail) $('button', detail).onclick = () => {
     const active = $('.point[aria-expanded=true]');
     close();
     active?.focus();
@@ -111,7 +112,7 @@ if (viewer) {
     if (side) {
       photo.src = './assets/main-' + side + '.webp';
       photo.alt = side === 'front' ? '中央にZFX-IVがあるメイン基板の表面' : '長いメモリICがあるメイン基板の裏面';
-      $('.mode').firstChild.nodeValue = side === 'front' ? '表面の写真 ' : '裏面の写真 ';
+      if ($('.mode')) $('.mode').firstChild.nodeValue = side === 'front' ? '表面の写真 ' : '裏面の写真 ';
       $('.mode i').textContent = '・ D237';
     }
     choices.forEach(el => el.setAttribute('aria-pressed', el.dataset.inspect === (side || String(mode))));
@@ -144,7 +145,7 @@ if (viewer) {
     viewer.dataset.view = i;
     viewer.classList.toggle('moved', t !== undefined && t !== 0.87 && t !== 0);
     if (!api) model.classList.remove('rendered');
-    poster.src = './assets/' + images[i] + '.webp';
+    poster.src = './assets/' + images[i] + '.webp?v=bassdrive';
     poster.alt =
       [
         '半透明の本体と3つのつまみ、5つのボタン',
@@ -154,8 +155,8 @@ if (viewer) {
       ][i] + '（設計イメージ）';
     const label = $('.mode i');
     if (label) label.textContent = i === 2 ? '・ D237' : '・ Ice10';
-    $('.counter').firstChild.nodeValue = '0' + (i + 1) + ' ';
-    $('.mode').firstChild.nodeValue = modes[i] + ' ';
+    if ($('.counter')) $('.counter').firstChild.nodeValue = '0' + (i + 1) + ' ';
+    if ($('.mode')) $('.mode').firstChild.nodeValue = modes[i] + ' ';
     points.forEach((el, j) => el.setAttribute('aria-label', parts[i][j][0] + 'の解説'));
     if (slider?.isConnected) {
       slider.value = t === undefined ? (i === 1 ? 87 : 0) : Math.round(t * 100);
@@ -164,8 +165,8 @@ if (viewer) {
     api?.view(i, t);
   }
   select(mode);
-  $('.prev').onclick = () => select((mode + modes.length - 1) % modes.length);
-  $('.next').onclick = () => select((mode + 1) % modes.length);
+  if ($('.prev')) $('.prev').onclick = () => select((mode + modes.length - 1) % modes.length);
+  if ($('.next')) $('.next').onclick = () => select((mode + 1) % modes.length);
   $('.reset').onclick = () => select(mode);
   if (slider) slider.oninput = () => select(+slider.value ? 1 : 0, +slider.value / 100);
   const expand = $('.expand');
@@ -183,7 +184,7 @@ if (viewer) {
   if (expand) expand.onclick = () => enlarge(!viewer.classList.contains('expanded'));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (!detail.hidden) $('button', detail).click();
+      if (detail && !detail.hidden) $('button', detail).click();
       else if (viewer.classList.contains('expanded')) enlarge(false);
     }
   });

@@ -16,10 +16,10 @@
       property="og:description"
       content="半透明のケースを開いて、液晶と2枚の基板がどう重なるか見てみよう。下のスライダーでIce10を分解できます。"
     />
-    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/assets/og.jpg" />
+    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/assets/og.jpg?v=bassdrive" />
     <meta property="og:url" content="https://akaisotaro.github.io/my-multistomp/enclosure.html" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="./assets/stomp.svg" />
+    <link rel="icon" href="./assets/stomp.svg?v=ice10-gray" />
     <link
       rel="preload"
       as="font"
@@ -30,13 +30,13 @@
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./js/site.js"></script>
     <link rel="stylesheet" href="./compare.css" />
-    <script type="module" src="./js/compare.js"></script>
+    <script type="module" src="./js/compare.js?v=jack2"></script>
   </head>
   <body class="article enclosure">
     <a class="skip" href="#main">本文へ</a>
     <header>
       <a class="brand" href="./index.html">
-        <img src="./assets/stomp.svg" width="35" height="31" alt="" />
+        <img src="./assets/stomp.svg?v=ice10-gray" width="32" height="32" alt="" />
         My MultiStomp
       </a>
       <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false" type="button">
@@ -67,7 +67,7 @@
         <h1><span>02</span> Enclosure</h1>
         <p>半透明のケースを開いて、回転させて見てみよう。</p>
       </div>
-      <section class="compare" data-unit="ice" aria-labelledby="ice-title">
+      <section class="compare" data-fixed-zoom data-roll="0" data-unit="ice" aria-labelledby="ice-title">
         <div class="unit-name">
           <small>CUSTOM</small>
           <h2 id="ice-title">Ice10</h2>
@@ -75,7 +75,7 @@
         </div>
         <div class="unit-stage">
           <div class="unit-view">
-            <img src="./assets/ice-closed.webp" alt="組み立てたIce10のCADモデル" />
+            <img src="./assets/ice-10pct.webp" alt="分解率10％のIce10のCADモデル" />
           </div>
           <button class="unit-reset" type="button" aria-label="Ice10をリスタート" title="リスタート" disabled>
             <svg
@@ -92,11 +92,8 @@
           </button>
         </div>
         <div class="unit-controls">
-          <label for="ice-0">分解<output for="ice-0">0%</output></label>
-          <input id="ice-0" aria-label="Ice10の分解" type="range" min="0" max="100" value="0" autocomplete="off" disabled />
-          <label for="ice-1">回転<output for="ice-1">0°</output></label>
-          <input id="ice-1" aria-label="Ice10の回転" type="range" min="-180" max="180" value="0" autocomplete="off" disabled />
-          <small>設計CADを使用。液晶表示はイメージです。</small>
+          <label for="ice-0">分解<output for="ice-0">10%</output></label>
+          <input id="ice-0" aria-label="Ice10の分解" type="range" min="0" max="100" value="10" autocomplete="off" disabled />
         </div>
       </section>
       <section class="story">
@@ -107,33 +104,17 @@
         <div>
           <p>
             ケースを小型化することで持ち運びがラクになり、エフェクターボード内の空間も広がります。
+            <!-- 純正ケースとiceを並べた写真 -->
           </p>
-          <figure class="cad">
-            <svg
-              viewBox="0 0 450 215"
-              role="img"
-              aria-label="メイン基板60×75mm、操作基板56×28mmの同縮尺の外形図"
-            >
-              <path
-                d="M66 40h120v150H66zM258 134h112v56H258zM66 32V15m120 17V15M66 23h39m42 0h39M58 40H30m28 150H30M42 40v54m0 42v54M258 123v-16m112 16v-16M258 115h34m44 0h34M380 134h24m-24 56h24m-11 0v-17m0-22v-17"
-              />
-              <text x="126" y="28">60</text>
-              <text x="42" y="121">75</text>
-              <text x="314" y="120">56</text>
-              <text x="393" y="167">28</text>
-              <text x="126" y="120">MAIN</text>
-              <text x="314" y="167">CONTROL</text>
-            </svg>
-            <figcaption>純正ケースとiceを並べた写真にさしかえ</figcaption>
-          </figure>
           <h3>純正ケースとの体積比較</h3>
           <p>
-            外寸から、おおよその体積を「幅 × 奥行き ×
-            高さ」で比較します。両ケースを同じ条件で測った値がそろうまで、体積と小型化率は未掲載です。
+            純正ケースを100とした場合、Ice10はたったの60。（要検証）
           </p>
-          <h3>ミニフォン端子を使用可能</h3>
+          <h3>常識を覆すミニフォンケーブル</h3>
           <p>
-            一般的なシールドケーブルの6.4mmフォンジャックは廃止し、3.5mmミニフォンジャックを採用しました。踏みつけや抜けに注意が必要ですが、運搬がラクになるメリットが上回ります。
+            バンドでみんな使っているシールドケーブルではなく、細くて軽くて安いミニフォンケーブルの使用を想定。
+            踏みつけや抜けに注意が必要ですが、運搬がラクになるメリットが上回ります。
+            ぜんぜん音出ますよ。
           </p>
 
         </div>
@@ -144,28 +125,24 @@
           ケースの変遷
         </h2>
         <div>
+          <!-- 3つの写真 -->
           <h3>01　段ボールで試す</h3>
-          <p>最初の試作は段ボール。基板の大きさを立体で考えるところから始まりました。これでヨルシカのスタ練に参加しました。</p>
+          <p>最初の試作は段ボール。基板の大きさを立体で考えるところから始まりました。3Dプリンタを持ってない人におすすめ。これでヨルシカのスタ練に参加しました。</p>
           <h3>02　ブラックでライブへ</h3>
           <p>PLA マットブラックの試作ケースはFreeCADを使い手作業で設計しました。この試作機で神戸のヨルシカのライブに出演しました。</p>
           <h3>03　半透明のアイスブルー</h3>
           <p>
-            次のケースは、ChatGPT
-            を使って設計。曲線的なフォルムを目指しながら体積をぎりぎりまで削ってもらいました。
+            最新AI、ChatGPT 6.3 Astra に基板データとプロンプトを渡して設計。曲線的なフォルムを目指しながら体積をぎりぎりまで削ってもらいました。
           </p>
         </div>
       </section>
       <section class="story">
         <h2>
           <span>03</span>
-          設計と造形
+          造形と組み立て
         </h2>
         <div>
           <dl>
-            <div>
-              <dt>設計</dt>
-              <dd>FreeCAD</dd>
-            </div>
             <div>
               <dt>3Dプリンター</dt>
               <dd>Bambu Lab A1 mini</dd>
@@ -178,17 +155,32 @@
               <dt>素材</dt>
               <dd>Bambu Lab PLA Translucent Ice Blue 13610</dd>
             </div>
+
             <div>
-              <dt>構造</dt>
-              <dd>ネジを使わない設計</dd>
+              <dt>造形時間</dt>
+              <dd>約4時間</dd>
             </div>
+
+            <div>
+              <dt>フィラメント重量</dt>
+              <dd>約???g</dd>
+            </div>
+
+            <!-- <div>
+              <dt> </dt>
+              <dd> </dd>
+            </div> -->
+
           </dl>
-          <h3>7つのパーツをプリントする</h3>
+          <h3>パーツをプリントする</h3>
           <p>
-            印刷するのは上ケース、裏ブタ、独立ボタン5個。黒いつまみは純正のものを使います。<a href="./gallery.html#files">Ice10の3MF</a>をBambu Studioで開き、ツメとジャック穴の内側にサポートが残らないか、スライス後のプレビューで確かめます。
+            印刷するのは上ケース、裏ブタ、独立ボタン5個。
+            <a href="./gallery.html#files">Ice10の3MF</a>をBambu Studioで開き、
+            設定はそのままスライスします。
           </p>
-          <h3>液晶の下に2 mm、基板の間に4 mm</h3>
-          <p>メイン基板の上で、液晶は奥に、操作基板は手前に並びます。設計ではメイン基板から液晶まで2 mm、操作基板まで4 mmのすき間をとっています。分解ビューでは重なりが分かるように各部を離しています。ケーブルの引き回しや実際に組む順番は示していません。
+          <h3>組み立てる</h3>
+          <p>ケースにボタンをはめ込み、ディスプレイや基板を配置し、ワイヤリングをつなぎます。
+            最後に裏ブタをはめて完成です。</p>
           </p>
         </div>
       </section>

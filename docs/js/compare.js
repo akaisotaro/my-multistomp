@@ -21,8 +21,9 @@ function original(main, display, {Red, Base, Input, Output, Keys, Encoder}) {
   // The standalone shell includes a screen. Keep only the removable LCD here.
   Red.getObjectByName('LCD-BassDrive')?.removeFromParent();
   place(Base,0,0,0,-153);
-  place(Output,-23,30.35,7.35,-106,0,-13);
-  place(Input,22,32.7,7.35,-106,0,13);
+  // Match the stock jack tips at x = +/-43.43 mm.
+  place(Output,-21.65,30.35,7.35,-106,0,-13);
+  place(Input,23.35,32.7,7.35,-106,0,13);
   main.rotation.z=Math.PI;
   const mainLayer=place(main,0,24,28.5,-64);
   const frontZ=53, rearZ=12;

@@ -6,7 +6,7 @@
     <title>Electronics | My MultiStomp</title>
     <meta
       name="description"
-      content="音を作る基板はそのままに。入出力と操作を担う4枚の基板を、手のひらに収まる1枚にまとめました。"
+      content="音を作る基板はそのままに。入出力と操作を担う5枚の基板を、手のひらに収まる1枚にまとめました。"
     />
     <meta name="theme-color" content="#0b0d10" />
     <meta property="og:title" content="Electronics | My MultiStomp" />
@@ -14,12 +14,12 @@
     <meta property="og:locale" content="ja_JP" />
     <meta
       property="og:description"
-      content="音を作る基板はそのままに。入出力と操作を担う4枚の基板を、手のひらに収まる1枚にまとめました。"
+      content="音を作る基板はそのままに。入出力と操作を担う5枚の基板を、手のひらに収まる1枚にまとめました。"
     />
-    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/assets/og.jpg" />
+    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/assets/og.jpg?v=bassdrive" />
     <meta property="og:url" content="https://akaisotaro.github.io/my-multistomp/electronics.html" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="./assets/stomp.svg" />
+    <link rel="icon" href="./assets/stomp.svg?v=ice10-gray" />
     <link
       rel="preload"
       as="font"
@@ -30,13 +30,13 @@
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./js/site.js"></script>
     <link rel="stylesheet" href="./compare.css" />
-    <script type="module" src="./js/compare.js"></script>
+    <script type="module" src="./js/compare.js?v=jack2"></script>
   </head>
   <body class="article electronics">
     <a class="skip" href="#main">本文へ</a>
     <header>
       <a class="brand" href="./index.html">
-        <img src="./assets/stomp.svg" width="35" height="31" alt="" />
+        <img src="./assets/stomp.svg?v=ice10-gray" width="32" height="32" alt="" />
         My MultiStomp
       </a>
       <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false" type="button">
@@ -65,17 +65,17 @@
     <main id="main">
       <div class="compare-title">
         <h1><span>01</span> Electronics</h1>
-        <p>メイン基板はそのままに、音声入出力と操作を担う4枚の基板を1枚に集約しました。</p>
+        <p>操作用と音声入出力用の合わせて5つの基板を1つに。</p>
       </div>
       <section class="compare" data-fixed-zoom data-roll="0" data-unit="stock" aria-labelledby="stock-title">
         <div class="unit-name">
           <small>ORIGINAL</small>
           <h2 id="stock-title">MS-60B</h2>
-          <p>音声入力、出力、5ボタン、3ロータリエンコーダの4枚。</p>
+          <p>入力、出力、方向ボタン、フットスイッチ、エンコーダの5枚。</p>
         </div>
         <div class="unit-stage">
           <div class="unit-view">
-            <img src="./assets/stock-open.webp" alt="MS-60Bの分解模式図" />
+            <img src="./assets/stock-open.webp?v=jack2" alt="MS-60Bの分解模式図" />
           </div>
           <button class="unit-reset" type="button" aria-label="MS-60Bをリスタート" title="リスタート" disabled>
             <svg
@@ -94,7 +94,6 @@
         <div class="unit-controls">
           <label for="stock-0">分解<output for="stock-0">100%</output></label>
           <input id="stock-0" aria-label="MS-60Bの分解" type="range" min="0" max="100" value="100" autocomplete="off" disabled />
-          <small>写真をもとにした参考モデルです。配置は概略で、配線は省略しています。</small>
         </div>
       </section>
       <section class="compare" data-fixed-zoom data-roll="0" data-unit="ice" aria-labelledby="ice-title">
@@ -105,7 +104,7 @@
         </div>
         <div class="unit-stage">
           <div class="unit-view">
-            <img src="./assets/ice-open.webp" alt="Ice10のCAD分解図" />
+            <img src="./assets/ice-open.webp?v=bassdrive" alt="Ice10のCAD分解図" />
           </div>
           <button class="unit-reset" type="button" aria-label="Ice10をリスタート" title="リスタート" disabled>
             <svg
@@ -124,80 +123,53 @@
         <div class="unit-controls">
           <label for="ice-0">分解<output for="ice-0">100%</output></label>
           <input id="ice-0" aria-label="Ice10の分解" type="range" min="0" max="100" value="100" autocomplete="off" disabled />
-          <small>設計CADを使用。液晶表示はイメージです。</small>
         </div>
       </section>
       <section class="story">
-        <h2><span>01</span>純正の基板構成</h2>
+        <h2><span>01</span>MS-60Bの基板構成</h2>
         <div>
-          <p>MS-60Bの中には、音を処理するメイン基板が1枚と、入出力や操作を受け持つ基板が4枚あります。上の赤いMS-60Bの分解図で、液晶の下に並ぶ緑の板がその4枚です。</p>
-          <h3>音はどこを通る？</h3>
-          <p>ベースからの信号は、入力基板を通ってメイン基板に届きます。中央の黒いチップ「ZFX-IV」が音にエフェクトをかけ、処理した音が出力基板を通ってアンプへ向かいます。</p>
-          <h3>音を変える操作はどこから届く？</h3>
-          <p>ボタンを押すと、ボタン基板からメイン基板へ操作が伝わります。つまみを回したときに、回した向きや量を伝えるのがエンコーダ基板です。</p>
-          <p class="note"><a href="./gallery.html#photos">メイン基板と液晶の表裏を写真で見る</a></p>
+          <p>MS-60Bの中には、音を処理するメイン基板が1枚と、入出力や操作を受け持つ基板が5枚あります。それぞれ以下の図のように接続されています。
+            <!-- 基板とワイヤリング構成図1 -->
+          </p>
         </div>
       </section>
       <section class="story">
-        <h2><span>02</span>4枚を1枚に</h2>
+        <h2><span>02</span>5枚を1枚に</h2>
         <div>
-          <p>Ice10でも、音を作るのは純正のメイン基板です。液晶も流用し、周りの4枚が担っていた機能を、56 × 28 mmの自作操作基板にまとめました。</p>
-          <figure class="board-pair">
-            <div>
-              <a href="./gallery.html#photos"><img loading="lazy" src="./assets/main-front.webp" alt="メイン基板の表。中央にZFX-IV、下端に白いコネクタ" /></a>
-              <img loading="lazy" width="1500" height="1500" src="./assets/control.webp" alt="操作基板の設計モデル。左に5個のスイッチ、右に3つの回転軸" />
-            </div>
-            <figcaption>左はMS-60Bのメイン基板。中央にある黒い正方形が、音を処理するZFX-IVです。右は自作の操作基板の設計モデルです。</figcaption>
-          </figure>
-          <table class="board-map">
-            <thead><tr><th scope="col">純正の4枚</th><th scope="col">自作の操作基板上の部品</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">入力基板</th><td>右端の入力ジャック。ベースからの信号を受け取ります。</td></tr>
-              <tr><th scope="row">出力基板</th><td>左端の出力ジャック。処理した音をアンプに送ります。</td></tr>
-              <tr><th scope="row">ボタン基板</th><td>左側に十字に並べた5個のスイッチ。上下左右と中央を独立して押せます。</td></tr>
-              <tr><th scope="row">エンコーダ基板</th><td>中央から右へ斜めに並べた3個のエンコーダ。純正のノブキャップを取り付けます。</td></tr>
-            </tbody>
-          </table>
-          <p>手で操作する前提で、電池とフットスイッチを省きました。入出力もモノラルに絞り、左右の端にジャックを1つずつ配置しています。</p>
+          <p>メイン基板と液晶ディスプレイを流用し、ほかの5枚が担っていた機能を見直しながら、できるだけ小さな基板にまとめました。</p>
+            <!-- 基板とワイヤリング構成図2 -->
+            <!-- ○×の機能表、電池とフットスイッチを省きました。入出力もモノラルに。エクスターナルフットスイッチ、手元フットスイッチ -->
         </div>
       </section>
       <section class="story">
         <h2><span>03</span>基板の設計と発注</h2>
         <div>
           <h3>EasyEDA Proで回路と配置を決める</h3>
-          <p>自作の操作基板はEasyEDA Proで設計しました。まず回路図で、ジャックやスイッチのどの端子をメイン基板につなぐか決めます。次にPCB図で、実際の基板に部品を並べ、端子同士を配線します。</p>
-          <h3>原寸で指とプラグの余裕を確かめる</h3>
-          <p>操作基板の幅は56 mm。左右にジャックを置き、5つのスイッチを左に寄せました。残った場所に3つの軸を斜めに並べると、基板の手前に配線をつなぐ場所ができます。</p>
-          <p>同じように作るなら、部品を発注する前にPCB図を原寸で印刷して、手元のノブを置いてみてください。隣のノブに指が当たらないか、ジャックの先にプラグが入るかを確かめられます。</p>
-
+          <p>自作の操作基板はEasyEDA Proで設計しました。
+            まず回路図を作成する必要があるため、テスターと己の勘で元の回路の解読をします（リバースエンジニアリング）。
+            LCSCで取り扱いがあるかをここで確認しておくと、後の発注がスムーズです。
+            次にPCBを作成します。実際の基板に部品を並べ、端子同士を配線します。</p>
           <h3>JLCPCBに基板の製造を依頼する</h3>
-          <p>設計した基板を形にする工程です。EasyEDA Proから基板の外形や銅箔のパターン、穴の位置を含む製造データを出力し、JLCPCBの注文画面にアップロードします。</p>
-          <p>今回の設計には、上下に折り取る部分があります。発注前のプレビューでは、折り取った後に残る部分が56 × 28 mmになるか、ジャックやエンコーダの穴が抜けているかを確認します。</p>
-          <p class="note">今回の製造データ、発注時の設定、部品の型番と費用は準備中です。</p>
+          <p>設計した基板を形にする工程です。EasyEDA ProからワンクリックでJLCPCBの注文画面にアップロードできます。
+            初回クーポンなどもあり、基板＋PCBA＋部品代で1枚あたり約????円で作れました。
+            1週間程度で届きました。</p>
+          </p>
         </div>
       </section>
       <section class="story">
         <h2><span>04</span>試作での失敗例</h2>
         <div>
-          <h3>1枚目は、つまみを回しても反応しなかった</h3>
-          <p>初回の自作基板では、エンコーダの回路図を取り違えていました。基板に部品が収まっても、端子の役割と配線が合っていなければ、回転を正しく読み取れません。</p>
-          <p>一般的な2相式エンコーダは、AとBの信号が切り替わる順番で回転方向を伝えます。下の例ではAが先に立ち上がります。逆に回すとBが先になります。</p>
-          <figure class="signal">
-            <svg
-              viewBox="0 0 420 100"
-              role="img"
-              aria-label="Aの信号がBより先に立ち上がる2相式エンコーダの模式図"
-            >
-              <text x="0" y="32">A</text>
-              <text x="0" y="86">B</text>
-              <path d="M28 40h38V10h80v30h80V10h80v30h104M28 92h78V62h80v30h80V62h80v30h64" />
-            </svg>
-            <figcaption>2相の信号の例。実際の回路図は準備中です。</figcaption>
-          </figure>
-          <p>発注前に、部品のデータシート、回路図の端子番号、PCB図のパッド番号を順に照らし合わせます。部品を上から見た図か、端子側から見た図かにも注意してください。</p>
+          <p>PCB基板の自作は絶対に一発で成功しないことがわかりました。</p>
+          <h3>つまみを回しても反応しなかった</h3>
+          <p>初回の自作基板では、エンコーダの回路図を取り違えていました。
+            理由は、ロータリエンコーダのつまみ位置によって導通する端子が変わるからです。
+            修正版ではMS-60Bに使われているロータリエンコーダを使うことにしました。</p>
+          </p>
           <h3>ノイズとプラグの関係</h3>
           <p>
-            今回の構成では、TRSプラグのR（リング）をGNDにつなぐとノイズが減りました。接続先によってはリングにも出力信号があります。ほかの機器で同じ接続をすると出力を短絡する恐れがあります。
+            初回の自作基板では、TRSプラグのRINGをどこにもつないでいなかったため、
+            オーディオインターフェースに接続したときステレオケーブルがハムノイズをひろってしまいました。
+            そのため修正版ではRINGをGNDにつなぎました。
           </p>
         </div>
       </section>

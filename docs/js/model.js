@@ -53,7 +53,10 @@ export async function lcdScreen() {
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = 4;
   const screen = new T.Mesh(new T.PlaneGeometry(41.96, 30.98),
-    new T.MeshBasicMaterial({map, toneMapped:false}));
+    new T.MeshPhysicalMaterial({
+      map, roughness:.38, clearcoat:.8, clearcoatRoughness:.16,
+      emissiveMap:map, emissive:0xffffff, emissiveIntensity:.18,
+    }));
   screen.rotation.x = Math.PI / 60;
   screen.position.set(0, 22.1, 3.8);
   return screen;

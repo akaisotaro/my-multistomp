@@ -10,10 +10,10 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:description" content="Ice10を回して、基板や液晶を写真で観察。3Dモデルと、ケースを作るためのデータをダウンロードできます。" />
-    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/assets/og.jpg" />
+    <meta property="og:image" content="https://akaisotaro.github.io/my-multistomp/assets/og.jpg?v=bassdrive" />
     <meta property="og:url" content="https://akaisotaro.github.io/my-multistomp/gallery.html" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="./assets/stomp.svg" />
+    <link rel="icon" href="./assets/stomp.svg?v=ice10-gray" />
     <link
       rel="preload"
       as="font"
@@ -39,7 +39,7 @@
     <a class="skip" href="#main">本文へ</a>
     <header>
       <a class="brand" href="./index.html">
-        <img src="./assets/stomp.svg" width="35" height="31" alt="" />
+        <img src="./assets/stomp.svg?v=ice10-gray" width="32" height="32" alt="" />
         My MultiStomp
       </a>
       <button class="menu" aria-label="メニュー" aria-controls="menu" aria-expanded="false" type="button">
@@ -82,7 +82,7 @@
               aria-label="3Dモデル。ドラッグまたは矢印キーで回転、Homeでリセット"
             >
               <img
-                src="./assets/front.webp"
+                src="./assets/front.webp?v=bassdrive"
                 fetchpriority="high"
                 alt="半透明のアイスブルーのケース、3つの黒いノブと5つのボタンを備えた本体の設計イメージ"
                 width="1500"
@@ -241,7 +241,7 @@
         <h2 id="photos">基板と液晶 <small>実物写真</small></h2>
         <div class="photos">
           <button data-photo aria-haspopup="dialog">
-            <img loading="lazy" src="./assets/main-front.webp" alt="メイン基板の表面、中央にZFX-IVと上端にUSBとDC端子" />
+            <img loading="lazy" src="./assets/main-front-crop.webp" alt="メイン基板の表面、中央にZFX-IVと上端にUSBとDC端子" />
             <span>メイン基板の表面</span>
           </button>
           <button data-photo aria-haspopup="dialog">
@@ -263,11 +263,11 @@
         </h2>
         <div>
           <button aria-haspopup="dialog">
-            <img loading="lazy" src="./assets/front.webp" alt="アイスブルーのケースと黒い純正ノブ" />
+            <img loading="lazy" src="./assets/front.webp?v=bassdrive" alt="アイスブルーのケースと黒い純正ノブ" />
             <span>本体</span>
           </button>
           <button aria-haspopup="dialog">
-            <img loading="lazy" src="./assets/layers.webp" alt="裏ブタから上ケースまでの重なり" />
+            <img loading="lazy" src="./assets/layers.webp?v=bassdrive" alt="裏ブタから上ケースまでの重なり" />
             <span>分解図</span>
           </button>
           <button aria-haspopup="dialog">
@@ -275,16 +275,17 @@
             <span>操作基板</span>
           </button>
         </div>
-        <h2 style="margin-top:56px">試作と液晶表示</h2>
+        <h2 style="margin-top:56px">操作基板</h2>
         <div class="parts">
           <article>
             <button type="button" data-photo aria-haspopup="dialog">
               <img loading="lazy" src="./assets/Ice-Control-Prototype-Failed.webp" alt="右端にジャックを2つ並べた初期の操作基板" />
-              <span>動かなかった操作基板</span>
+              <span>初回試作基板</span>
             </button>
-            <p class="note">左に十字キー、右に入出力ジャックをまとめた試作です。動作しなかった版なので、部品配置の比較用に残しました。</p>
+            <p class="note">薄型の押し込みなしロータリエンコーダを採用し押し込みを右下の3つのボタンで代用しようとしましたが、そもそも回路図にミスがあり動きませんでした。自信ありげに5枚分PCBA発注したのは失敗でした。</p>
             <a download href="./assets/Ice-Control-Prototype-Failed.webp">↓ 試作基板の写真（WebP）</a>
           </article>
+          <!-- BassDriveの液晶表示は削除、その代わりに2回目の操作基板の写真を載せる -->
           <article>
             <button type="button" aria-haspopup="dialog">
               <img loading="lazy" src="./assets/BassDrive.png" alt="BassDriveの3つのつまみを描いた液晶表示" />
@@ -296,7 +297,7 @@
         </div>
         <dialog aria-label="写真とCGの拡大表示">
           <button aria-label="閉じる" autofocus>×</button>
-          <img src="./assets/front.webp" alt="Ice10の設計モデル" />
+          <img src="./assets/front.webp?v=bassdrive" alt="Ice10の設計モデル" />
           <p></p>
         </dialog>
       </section>
@@ -307,7 +308,7 @@
         </h2>
         <div>
           <p>
-            ブラウザやThree.jsで眺めるならGLB、ケースの形を変更するならFreeCAD用のFCStd、プリントするならBambu Studio用の3MFを選んでください。液晶の表示とノブの溝はサイト上で加えた演出です。
+            ブラウザやThree.jsで眺めるならGLB、ケースの形を変更するならFreeCAD用のFCStd、ケースをプリントするならBambu Studio用の3MFを選んでください。回路図やPCB図、基板設計データは準備中です。
           </p>
         </div>
       </section>

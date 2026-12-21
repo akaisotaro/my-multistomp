@@ -138,7 +138,7 @@ header {
   white-space: nowrap;
 }
 .brand img {
-  width: 1.6em;
+  width: 36px;
   height: auto;
   image-rendering: pixelated;
 }
@@ -1040,6 +1040,7 @@ dd {
     --bar: 66px;
     --stage: min(107vw, 54svh);
   }
+  .brand img { width: 30px; }
   .brand {
     font-size: 17px;
     gap: 8px;
@@ -1455,7 +1456,19 @@ dd {
   pointer-events: none;
 }
 .chapters .art.case { width: 76%; right: -10%; }
-.chapters .art.patch-lcd { width: 55%; top: 43%; transform: translateY(-50%) rotate(-12deg); }
+.chapters .art.fx-stack {
+  width: 64%; right: -5%; top: 42%; aspect-ratio: 1.55;
+  transform: translateY(-50%) rotate(-12deg) skewX(6deg);
+}
+.fx-stack img {
+  position: absolute; width: 65%; height: 76%; object-fit: cover;
+  object-position: center 22%; border-radius: 7%;
+  border: 2px solid #d6f6ff; box-shadow: 0 3px #5884a0, 0 9px 18px #051427aa;
+  filter: grayscale(1) sepia(.6) hue-rotate(162deg) saturate(2) brightness(.95);
+}
+.fx-stack img:first-child { left: 35%; top: 0; opacity: .44; }
+.fx-stack img:nth-child(2) { left: 18%; top: 12%; opacity: .8; }
+.fx-stack img:last-child { left: 0; top: 24%; }
 .chapters .art.unit { width: 79%; top: 41%; right: -13%; }
 .chapters small {
   margin-bottom: auto;
@@ -1487,7 +1500,7 @@ dd {
 }
 .chapters a:is(:hover,:focus-visible) { border-color: var(--blue); }
 .chapters a:is(:hover,:focus-visible) .art { transform: translateY(-50%) scale(1.07); }
-.chapters a:is(:hover,:focus-visible) .art.patch-lcd { transform: translateY(-50%) rotate(-8deg) scale(1.07); }
+.chapters a:is(:hover,:focus-visible) .art.fx-stack { transform: translateY(-50%) rotate(-8deg) skewX(6deg) scale(1.07); }
 .chapters a:is(:hover,:focus-visible) .arrow { color: var(--bg); background: var(--blue); }
 @media (max-width: 950px) {
   .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1507,10 +1520,23 @@ dd {
   .chapters .art { width: 80%; top: 32%; }
   .chapters .art.case { width: 94%; }
   .chapters .art.unit { width: 96%; }
-  .chapters .art.patch-lcd { width: 70%; top: 34%; }
+  .chapters .art.fx-stack { width: 76%; top: 33%; right: 4%; }
   .chapters .arrow { width: 25px; height: 25px; padding: 4px; right: 9px; top: 9px; }
   .chapters small { font-size: 12px; }
   .chapters strong { font-size: clamp(17px, 5vw, 23px); }
   .chapters span { margin-top: 4px; font-size: 11px; }
   .chapters a::after { background: linear-gradient(8deg, #0d1116 20%, #0d1116ed 32%, transparent 78%); }
 }
+
+.home .toolbar { justify-content: flex-end; pointer-events: none; }
+.home .toolbar .tools { pointer-events: auto; }
+.home .scene .drag {
+  display: flex;
+  top: 95%;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 11px var(--mono);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.home .scene .drag span { display: inline; }
