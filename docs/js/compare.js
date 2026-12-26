@@ -145,7 +145,8 @@ async function mount(panel) {
   if(!rotation){
     host.tabIndex=0;
     host.setAttribute('role','group');
-    host.setAttribute('aria-label',panel.querySelector('h2').textContent+'の3Dモデル。横ドラッグ、左右キーで回転。');
+    const name = panel.getAttribute('aria-label') ?? panel.querySelector('h2').textContent;
+    host.setAttribute('aria-label',name+'の3Dモデル。横ドラッグ、左右キーで回転。');
 
     host.onkeydown=e=>{
       if(!['ArrowLeft','ArrowRight','Home'].includes(e.key))return;
@@ -178,7 +179,11 @@ const lazy=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
     lazy.unobserve(entry.target);
     mount(entry.target).catch(()=>{
-      entry.target.querySelector('.unit-controls small').textContent+=' 静止画で表示しています。';
+      const hint = entry.target.querySelector('.unit-controls small');
+      if (hint) {
+        hint.textContent += ' 静止画で表示しています。';
+        hint.hidden = false;
+      }
     });
   }
 });

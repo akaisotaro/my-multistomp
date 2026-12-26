@@ -45,3 +45,12 @@
 .board-map td{color:#c4cbd1}
 @media(max-width:600px){.board-map{font-size:14px}.board-map :is(th,td){padding:12px 6px}.board-map th:first-child{width:8.5em}}
 .compare[data-fixed-zoom] .unit-controls{grid-template-columns:1fr}
+
+.wiring-story { display: block; }
+.wiring-story h2 { margin-bottom: 12px; }
+.chapter-model { grid-template-rows: auto; }
+.chapter-model .unit-stage { grid-area: 1 / 2; }
+.chapter-model .unit-controls { align-self: center; }
+.wiring-diagram { margin: 24px 0 0; }
+.wiring-diagram img { display: block; width: 100%; height: auto; }
+.wiring-diagram figcaption { margin-top: 8px; color: var(--grey); }

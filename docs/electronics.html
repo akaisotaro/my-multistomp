@@ -65,107 +65,118 @@
     <main id="main">
       <div class="compare-title">
         <h1><span>01</span> Electronics</h1>
-        <p>操作用と音声入出力用の合わせて5つの基板を1つに。</p>
       </div>
-      <section class="compare" data-fixed-zoom data-roll="0" data-unit="stock" aria-labelledby="stock-title">
-        <div class="unit-name">
-          <small>ORIGINAL</small>
-          <h2 id="stock-title">MS-60B</h2>
-          <p>入力、出力、方向ボタン、フットスイッチ、エンコーダの5枚。</p>
-        </div>
-        <div class="unit-stage">
-          <div class="unit-view">
-            <img src="./assets/stock-open.webp?v=jack2" alt="MS-60Bの分解模式図" />
-          </div>
-          <button class="unit-reset" type="button" aria-label="MS-60Bをリスタート" title="リスタート" disabled>
-            <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" />
-                </svg>
-          </button>
-        </div>
-        <div class="unit-controls">
-          <label for="stock-0">分解<output for="stock-0">100%</output></label>
-          <input id="stock-0" aria-label="MS-60Bの分解" type="range" min="0" max="100" value="100" autocomplete="off" disabled />
-        </div>
-      </section>
-      <section class="compare" data-fixed-zoom data-roll="0" data-unit="ice" aria-labelledby="ice-title">
-        <div class="unit-name">
-          <small>CUSTOM</small>
-          <h2 id="ice-title">Ice10</h2>
-          <p>入出力と操作を1枚の自作基板に集約。</p>
-        </div>
-        <div class="unit-stage">
-          <div class="unit-view">
-            <img src="./assets/ice-open.webp?v=bassdrive" alt="Ice10のCAD分解図" />
-          </div>
-          <button class="unit-reset" type="button" aria-label="Ice10をリスタート" title="リスタート" disabled>
-            <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" />
-                </svg>
-          </button>
-        </div>
-        <div class="unit-controls">
-          <label for="ice-0">分解<output for="ice-0">100%</output></label>
-          <input id="ice-0" aria-label="Ice10の分解" type="range" min="0" max="100" value="100" autocomplete="off" disabled />
-        </div>
-      </section>
-      <section class="story">
+      <section class="story wiring-story">
         <h2><span>01</span>MS-60Bの基板構成</h2>
-        <div>
-          <p>MS-60Bの中には、音を処理するメイン基板が1枚と、入出力や操作を受け持つ基板が5枚あります。それぞれ以下の図のように接続されています。
-            <!-- 基板とワイヤリング構成図1 -->
-          </p>
+        <p>MS-60Bには、音を処理するメイン基板のほかに、入力、出力、方向ボタン、フットスイッチ、エンコーダを受け持つ5枚の基板があります。</p>
+        <div class="compare chapter-model" data-fixed-zoom data-roll="0" data-unit="stock" aria-label="改造前の本体">
+          <div class="unit-stage">
+            <div class="unit-view">
+              <img src="./assets/stock-open.webp?v=jack2" alt="MS-60Bの分解模式図" />
+            </div>
+            <button class="unit-reset" type="button" aria-label="MS-60Bをリスタート" title="リスタート" disabled>
+              <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" />
+                  </svg>
+            </button>
+          </div>
+          <div class="unit-controls">
+            <label for="stock-0">分解<output for="stock-0">100%</output></label>
+            <input id="stock-0" aria-label="MS-60Bの分解" type="range" min="0" max="100" value="100" autocomplete="off" disabled />
+            <small class="unit-fallback" hidden></small>
+          </div>
         </div>
+        <figure class="wiring-diagram">
+          <img src="./assets/ms60b-wiring.png" alt="改造前の各基板と接続先を示す配線図" />
+          <figcaption>改造前の配線</figcaption>
+        </figure>
       </section>
-      <section class="story">
-        <h2><span>02</span>5枚を1枚に</h2>
-        <div>
-          <p>メイン基板と液晶ディスプレイを流用し、ほかの5枚が担っていた機能を見直しながら、できるだけ小さな基板にまとめました。</p>
-            <!-- 基板とワイヤリング構成図2 -->
-            <!-- ○×の機能表、電池とフットスイッチを省きました。入出力もモノラルに。エクスターナルフットスイッチ、手元フットスイッチ -->
+      <section class="story wiring-story">
+        <h2><span>02</span>入出力と操作を1枚にまとめる</h2>
+        <p>小型化するため、メイン基板と液晶はそのまま使い、入出力と手元の操作を1枚の自作基板にまとめました。入出力はモノラルにし、電池とフットスイッチは省きました。</p>
+        <div class="compare chapter-model" data-fixed-zoom data-roll="0" data-unit="ice" aria-label="改造後の本体">
+          <div class="unit-stage">
+            <div class="unit-view">
+              <img src="./assets/ice-open.webp?v=bassdrive" alt="Ice10のCAD分解図" />
+            </div>
+            <button class="unit-reset" type="button" aria-label="Ice10をリスタート" title="リスタート" disabled>
+              <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" />
+                  </svg>
+            </button>
+          </div>
+          <div class="unit-controls">
+            <label for="ice-0">分解<output for="ice-0">100%</output></label>
+            <input id="ice-0" aria-label="Ice10の分解" type="range" min="0" max="100" value="100" autocomplete="off" disabled />
+            <small class="unit-fallback" hidden></small>
+          </div>
         </div>
+        <figure class="wiring-diagram">
+          <img src="./assets/Ice-wiring.png" alt="改造後の各基板と接続先を示す配線図" />
+          <figcaption>改造後の配線</figcaption>
+        </figure>
       </section>
       <section class="story">
         <h2><span>03</span>基板の設計と発注</h2>
         <div>
           <h3>EasyEDA Proで回路と配置を決める</h3>
-          <p>自作の操作基板はEasyEDA Proで設計しました。
-            まず回路図を作成する必要があるため、テスターと己の勘で元の回路の解読をします（リバースエンジニアリング）。
-            LCSCで取り扱いがあるかをここで確認しておくと、後の発注がスムーズです。
-            次にPCBを作成します。実際の基板に部品を並べ、端子同士を配線します。</p>
+          <p>自作の操作基板はEasyEDA Pro（ブラウザでも動くJLCの回路CAD）で設計しました。
+            まず、回路図ファイルを作成します。入出力基板の回路図は
+            <a href="https://kanengomibako.github.io/pages/00339.html"
+              target="_blank"
+              rel="noopener noreferrer">
+              ZOOM MS-50G MultiStomp 分解・特性測定
+            </a> を参考にし、それ以外はテスターを使って追いました。</p>
+          <figure class="wiring-diagram">
+            <img src="./assets/schematics.png" alt="EasyEDA Proで作成した操作基板の回路図" loading="lazy" />
+            <figcaption>操作基板の回路図。部品の端子をどこにつなぐかを示します。</figcaption>
+          </figure>
+          <p>使う部品をLCSCで取り扱っているか確認してから、PCBファイルを作成しました。基板上に部品を並べ、端子同士をつなぐ銅の通り道を決めます。</p>
+          <figure class="wiring-diagram">
+            <img src="./assets/pcb-artwork.png" alt="操作基板上の部品の配置と配線を示す設計図" loading="lazy" />
+            <figcaption>操作基板のレイアウト。部品を置く位置と、基板上の配線を示します。</figcaption>
+          </figure>
           <h3>JLCPCBに基板の製造を依頼する</h3>
-          <p>設計した基板を形にする工程です。EasyEDA ProからワンクリックでJLCPCBの注文画面にアップロードできます。
-            初回クーポンなどもあり、基板＋PCBA＋部品代で1枚あたり約????円で作れました。
-            1週間程度で届きました。</p>
-          </p>
+          <p>設計した基板を形にする工程です。EasyEDA ProからJLCPCBの注文画面にデータをアップロードできます。
+            基板の製造に加え、部品の購入と実装（基板への取り付け）も依頼しました。注文から約1週間で届きました。</p>
+          <table class="board-map">
+            <caption>制作者の発注記録（初回クーポン等を反映）</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">初回</th><th scope="col">修正版</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">基板の製造</th><td>5枚</td><td>5枚</td></tr>
+              <tr><th scope="row">部品の購入</th><td>5枚分</td><td>2枚分</td></tr>
+              <tr><th scope="row">部品の実装</th><td>5枚</td><td>2枚</td></tr>
+              <tr><th scope="row">支払額</th><td>8,732円</td><td>4,831円</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
       <section class="story">
         <h2><span>04</span>試作での失敗例</h2>
         <div>
           <p>PCB基板の自作は絶対に一発で成功しないことがわかりました。</p>
-          <h3>つまみを回しても反応しなかった</h3>
+          <h3>エンコーダが反応しない</h3>
           <p>初回の自作基板では、エンコーダの回路図を取り違えていました。
-            理由は、ロータリエンコーダのつまみ位置によって導通する端子が変わるからです。
-            修正版ではMS-60Bに使われているロータリエンコーダを使うことにしました。</p>
+            理由は、エンコーダのつまみ位置によって導通する端子が変わるからです。
+            修正版ではMS-60Bに使われているのと同じロータリエンコーダを使うことにしました。</p>
           </p>
-          <h3>ノイズとプラグの関係</h3>
+          <h3>ハムノイズが出た</h3>
           <p>
             初回の自作基板では、TRSプラグのRINGをどこにもつないでいなかったため、
             オーディオインターフェースに接続したときステレオケーブルがハムノイズをひろってしまいました。
